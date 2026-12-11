@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:;">
+<meta name="description" content="A free critical thinking game for ages 10 to 12. Plan a class trip with a friendly robot helper, and check every answer against a clue before you believe it.">
+<title>Can you trust the robot?</title>
+<style>
+  :root {
+    --bg: #FFF8EC;
+    --card: #FFFFFF;
+    --ink: #1F2A44;
+    --muted: #4A5470;
+    --line: #E6DCC8;
+    --teal: #0F6E66;
+    --teal-soft: #D6F0EC;
+    --coral: #FF7A59;
+    --sun: #FFD166;
+    --true: #1E7A45;
+    --true-soft: #DDF3E5;
+    --wrong: #B83A2E;
+    --wrong-soft: #FBE3DF;
+    --guess: #5B3FC4;
+    --guess-soft: #E9E3FB;
+    --oops: #9A3412;
+    --oops-soft: #FFEBD9;
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    background-image: radial-gradient(#EADFC8 1.2px, transparent 1.2px);
+    background-size: 22px 22px;
+    color: var(--ink);
+    font-family: "Trebuchet MS", "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+    font-size: 18px;
+    line-height: 1.5;
+  }
+  button { font: inherit; }
+  a { color: var(--teal); }
+  :focus-visible { outline: 4px solid var(--coral); outline-offset: 3px; border-radius: 8px; }
+  [tabindex="-1"]:focus { outline: none; }
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 16px 16px 8px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+  /* Top bar */
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 19px; }
+  .brand svg { width: 34px; height: 34px; }
+  .progress { display: flex; align-items: center; gap: 10px; font-size: 16px; color: var(--muted); }
+  .progress[hidden] { display: none; }
+  .dots { display: flex; gap: 5px; }
+  .dots span { width: 11px; height: 11px; border-radius: 50%; background: #E3D8C2; }
+  .dots span.done { background: var(--teal); }
+  .dots span.now { background: var(--coral); transform: scale(1.25); }
+
+  .card { background: var(--card); border: 2px solid var(--line); border-radius: var(--radius); box-shadow: 0 6px 0 #EADFC8; }
+
+  /* Start screen */
+  .hero { display: grid; grid-template-columns: 1fr; gap: 18px; padding: 22px; align-items: center; }
+  .hero h1 { font-size: 34px; line-height: 1.15; margin: 0 0 8px; }
+  .hero p { margin: 0 0 12px; }
+  .hero .bot-big { width: 170px; margin: 0 auto; display: block; }
+  .rules { list-style: none; padding: 0; margin: 6px 0 14px; display: grid; gap: 10px; }
+  .rules li { display: flex; gap: 12px; align-items: center; padding: 10px 12px; border-radius: 14px; }
+  .rules .r-true { background: var(--true-soft); }
+  .rules .r-wrong { background: var(--wrong-soft); }
+  .rules .r-guess { background: var(--guess-soft); }
+  .chip { flex: none; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 20px; }
+  .chip.true { background: var(--true); }
+  .chip.wrong { background: var(--wrong); }
+  .chip.guess { background: var(--guess); }
+  .big-btn { display: inline-flex; align-items: center; gap: 10px; background: var(--teal); color: #fff; border: none; border-radius: 999px; padding: 14px 28px; font-size: 20px; font-weight: 700; cursor: pointer; box-shadow: 0 5px 0 #0A4D47; }
+  .big-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #0A4D47; }
+
+  /* Round layout */
+  .round { display: flex; flex-direction: column; gap: 16px; }
+  .round .col { display: contents; }
+  .ask-panel { order: 1; padding: 18px; }
+  .clue-panel { order: 2; padding: 16px; }
+  .act-panel { order: 3; padding: 18px; }
+  .plan-panel { order: 4; padding: 16px 18px; }
+  .round-label { margin: 0 0 6px; font-size: 15px; font-weight: 700; color: var(--teal); text-transform: uppercase; letter-spacing: .06em; }
+  .step { margin: 0 0 10px; font-size: 16px; color: var(--muted); }
+  .kid-q { margin: 0 0 14px; font-size: 21px; font-weight: 700; line-height: 1.35; }
+  .kid-q .you { display: inline-block; background: var(--sun); border-radius: 8px; padding: 0 8px; margin-right: 6px; font-size: 15px; vertical-align: 3px; }
+  .bot-row { display: flex; gap: 12px; align-items: flex-start; }
+  .bot-row svg { flex: none; width: 78px; height: 78px; }
+  .bubble { position: relative; flex: 1; background: var(--teal-soft); border: 2px solid #A9DCD5; border-radius: 16px; padding: 12px 14px; font-size: 19px; }
+  .bubble::before { content: ""; position: absolute; left: -11px; top: 22px; border: 10px solid transparent; border-right-color: #A9DCD5; border-left: 0; }
+  .bubble > b { display: block; font-size: 14px; color: var(--teal); text-transform: uppercase; letter-spacing: .06em; }
+
+  /* Confidence meter */
+  .meter { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 14px; font-weight: 700; color: var(--teal); }
+  .meter .ml { flex: none; }
+  .meter .bar { flex: 1; height: 14px; background: #fff; border: 2px solid #A9DCD5; border-radius: 999px; overflow: hidden; }
+  .meter .bar i { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, #FFD166, #FF7A59); animation: fill 1s ease-out; }
+  .meter .mv { flex: none; }
+  @keyframes fill { from { width: 0; } }
+
+  /* Answer buttons */
+  .act-title { margin: 0 0 10px; font-size: 18px; font-weight: 700; }
+  .choices { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  .choice { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; border: 3px solid transparent; border-radius: 14px; padding: 10px 12px; cursor: pointer; color: #fff; min-height: 56px; }
+  .choice .t { display: block; font-weight: 800; font-size: 20px; line-height: 1.2; }
+  .choice .s { display: block; font-size: 16px; opacity: .95; }
+  .choice .ic { flex: none; width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,.22); display: grid; place-items: center; font-size: 20px; font-weight: 800; }
+  .choice.true { background: var(--true); box-shadow: 0 4px 0 #13502D; }
+  .choice.wrong { background: var(--wrong); box-shadow: 0 4px 0 #7D261E; }
+  .choice.guess { background: var(--guess); box-shadow: 0 4px 0 #3B2887; }
+  .choice.ask { background: #fff; color: var(--ink); border-color: #A9DCD5; box-shadow: 0 4px 0 #A9DCD5; font-size: 18px; font-weight: 700; }
+  .choice.ask .ic { background: var(--teal-soft); color: var(--teal); }
+  .choice:active:not([aria-disabled="true"]) { transform: translateY(2px); }
+  .choice[aria-disabled="true"] { cursor: default; opacity: .45; }
+  .choice.picked { opacity: 1; border-color: var(--ink); }
+  .choice.answer { opacity: 1; }
+  .choice.ask.answer { border-color: var(--true); background: var(--true-soft); }
+  .hint { margin: 10px 0 0; font-size: 15px; color: var(--muted); }
+  .flip-banner { margin: 0 0 12px; background: var(--sun); border-radius: 12px; padding: 10px 12px; font-weight: 700; }
+
+  /* Clue */
+  .clue-head { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-size: 15px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+  .clue-head svg { width: 22px; height: 22px; }
+  .clue { position: relative; border-radius: 14px; padding: 4px; }
+  .clue.nothing { box-shadow: 0 0 0 4px var(--guess) inset; padding: 8px; }
+  .clue.nothing::after { content: "Nothing in this clue answers the question"; display: inline-block; margin: 10px 2px 2px; background: var(--guess); color: #fff; font-size: 15px; font-weight: 700; padding: 4px 12px; border-radius: 999px; }
+  .clue.locked .clue-inner { filter: blur(7px); opacity: .6; pointer-events: none; user-select: none; }
+  .lock-note { display: none; }
+  .clue.locked .lock-note { display: grid; place-items: center; position: absolute; inset: 0; text-align: center; padding: 18px; font-weight: 700; font-size: 18px; }
+  .lock-note span { background: #fff; border: 2px dashed var(--teal); border-radius: 14px; padding: 12px 14px; max-width: 300px; }
+
+  /* Proof highlight */
+  .proof { background: var(--sun) !important; box-shadow: 0 0 0 3px #E0A800; border-radius: 6px; animation: glow 1.2s ease-in-out 2; }
+  svg .proof { background: none !important; box-shadow: none; animation: none; }
+  svg .halo { display: none; }
+  svg .proof .halo { display: inline; }
+  @keyframes glow { 50% { box-shadow: 0 0 0 7px rgba(224,168,0,.45); } }
+
+  /* Feedback */
+  .feedback { margin-top: 16px; padding: 14px 16px; border-radius: 14px; border: 2px solid var(--line); background: #FFFDF7; }
+  .feedback[hidden] { display: none; }
+  .feedback h2 { margin: 0 0 4px; font-size: 22px; }
+  .feedback p { margin: 0 0 8px; }
+  .feedback .verdict { font-weight: 700; }
+  .tag { display: inline-block; color: #fff; border-radius: 999px; padding: 1px 10px; font-size: 16px; }
+  .tag.true { background: var(--true); } .tag.wrong { background: var(--wrong); } .tag.guess { background: var(--guess); }
+  .plan-news { display: flex; gap: 10px; align-items: flex-start; border-radius: 12px; padding: 10px 12px; margin: 10px 0 14px; }
+  .plan-news.good { background: var(--true-soft); }
+  .plan-news.oops { background: var(--oops-soft); }
+  .plan-news .chip { width: 30px; height: 30px; font-size: 16px; }
+  .chip.ok { background: var(--true); }
+  .chip.oops { background: var(--oops); }
+  .quote { font-style: italic; }
+
+  /* Trip plan */
+  .plan-panel h2 { margin: 0 0 8px; font-size: 19px; display: flex; align-items: center; gap: 8px; }
+  .plan { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 16px; }
+  .plan li { display: flex; gap: 10px; align-items: flex-start; padding: 6px 8px; border-radius: 10px; }
+  .plan .pi { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 14px; font-weight: 800; color: #fff; background: #D9CFBB; margin-top: 1px; }
+  .plan .pl { font-weight: 700; }
+  .plan .pt { display: block; color: var(--muted); }
+  .plan li.now { background: #FFF4D6; }
+  .plan li.now .pi { background: var(--coral); }
+  .plan li.ok .pi, .plan li.saved .pi { background: var(--true); }
+  .plan li.oops { background: var(--oops-soft); }
+  .plan li.oops .pi { background: var(--oops); }
+  .plan li.oops .pt { color: var(--oops); }
+  .saved-tag { display: inline-block; margin-left: 4px; background: var(--true); color: #fff; font-size: 13px; font-weight: 700; border-radius: 999px; padding: 0 8px; vertical-align: 1px; }
+
+  /* Clue styles */
+  table.clue-table { width: 100%; border-collapse: collapse; font-size: 17px; }
+  .clue-table caption { text-align: left; font-weight: 800; font-size: 19px; padding: 4px 4px 8px; }
+  .clue-table th, .clue-table td { border: 2px solid var(--line); padding: 7px 8px; text-align: center; }
+  .clue-table th[scope="row"] { text-align: left; }
+  .clue-table thead th { background: #F6EEDD; }
+  .recipe { background: #FFFDF5; border: 2px dashed #E0C98F; border-radius: 12px; padding: 12px 14px; }
+  .recipe h3, .letter h3, .planner h3, .weather h3 { margin: 0 0 6px; font-size: 20px; }
+  .recipe ul, .recipe ol { margin: 4px 0 8px; padding-left: 24px; }
+  .recipe li { margin: 2px 0; }
+  .frac { font-size: 1.15em; }
+  .small-label { font-size: 15px; font-weight: 700; color: var(--muted); margin: 6px 0 0; }
+  .letter { background: #FFFDF5; border-left: 6px solid var(--coral); border-radius: 8px; padding: 12px 14px; }
+  .letter p { margin: 0 0 8px; line-height: 1.6; }
+  .weather .days { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+  .weather .day { text-align: center; background: #F2F7FC; border: 2px solid #D5E3F0; border-radius: 12px; padding: 8px 2px; }
+  .weather .day b { display: block; font-size: 16px; }
+  .weather .day svg { width: 40px; height: 40px; display: block; margin: 4px auto; }
+  .weather .day .temp { font-size: 19px; font-weight: 800; }
+  .planner { background: #fff; border: 2px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .planner h3 { background: var(--coral); color: #fff; padding: 8px 12px; margin: 0; font-size: 19px; }
+  .planner .row { display: grid; grid-template-columns: 92px 1fr; border-top: 2px solid var(--line); }
+  .planner .d { background: #FFF1EC; padding: 8px 10px; font-weight: 700; }
+  .planner .e { padding: 8px 10px; }
+  .planner .row.proof .d { background: transparent; }
+  .figure { margin: 0; }
+  .figure svg { width: 100%; height: auto; display: block; }
+  .figure figcaption { font-weight: 800; font-size: 19px; margin: 0 0 6px; }
+
+  /* End screen */
+  .end { padding: 22px; }
+  .end-top { text-align: center; }
+  .end h1 { margin: 6px 0 4px; font-size: 30px; }
+  .score { font-size: 54px; font-weight: 800; color: var(--teal); margin: 4px 0; line-height: 1.1; }
+  .end-grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 14px; }
+  .note-card { background: var(--teal-soft); border-radius: 16px; padding: 14px 16px; }
+  .note-card h2 { margin: 0 0 6px; font-size: 20px; }
+  .note-card p { margin: 0 0 8px; }
+  .takeaway { margin: 18px auto; max-width: 600px; background: var(--sun); border-radius: 16px; padding: 16px 18px; box-shadow: 0 5px 0 #E0A800; }
+  .takeaway strong { display: block; font-size: 26px; line-height: 1.2; margin-bottom: 4px; }
+  .center { text-align: center; }
+
+  footer { text-align: center; font-size: 15px; color: var(--muted); padding: 18px 12px 26px; }
+  footer a { color: var(--muted); }
+
+  @media (min-width: 860px) {
+    .hero { grid-template-columns: 1.3fr .7fr; padding: 32px; }
+    .hero .bot-big { width: 230px; }
+    .round { flex-direction: row; align-items: flex-start; }
+    .round .col { display: flex; flex-direction: column; gap: 16px; flex: 1 1 0; min-width: 0; }
+    .end-grid { grid-template-columns: 1fr 1fr; align-items: start; }
+  }
+  @media (max-width: 400px) {
+    body { font-size: 17px; }
+    .wrap { padding: 12px 10px 4px; }
+    .hero { padding: 18px; }
+    .hero h1 { font-size: 29px; }
+    .kid-q { font-size: 19px; }
+    .bubble { font-size: 18px; }
+    .bot-row svg { width: 58px; height: 58px; }
+    .ask-panel, .act-panel { padding: 14px; }
+    .clue-panel, .plan-panel { padding: 12px; }
+    .clue-table { font-size: 16px; }
+    .clue-table th, .clue-table td { padding: 6px 4px; }
+    .weather .days { gap: 4px; }
+    .weather .day svg { width: 30px; height: 30px; }
+    .weather .day .temp { font-size: 16px; }
+    .planner .row { grid-template-columns: 76px 1fr; }
+    .brand span { font-size: 17px; }
+    .end { padding: 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand" aria-hidden="true">
+      <svg viewBox="0 0 40 40"><rect x="7" y="11" width="26" height="22" rx="7" fill="#0F6E66"/><circle cx="15" cy="21" r="3.2" fill="#fff"/><circle cx="25" cy="21" r="3.2" fill="#fff"/><path d="M15 27.5 Q20 31 25 27.5" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/><line x1="20" y1="11" x2="20" y2="5" stroke="#0F6E66" stroke-width="2.5"/><circle cx="20" cy="4.5" r="3" fill="#FF7A59"/></svg>
+      <span>Can you trust the robot?</span>
+    </div>
+    <div class="progress" id="progress" hidden>
+      <span id="progressText">Step 1 of 10</span>
+      <div class="dots" id="dots" aria-hidden="true"></div>
+    </div>
+  </header>
+
+  <main id="app"></main>
+</div>
+
+<footer>
+  Made by Yevheniya (<a href="https://substack.com/@motherusingai" target="_blank" rel="noopener noreferrer">@motherusingai</a>) · <a href="https://motherusingai.substack.com" target="_blank" rel="noopener noreferrer">Mother Using AI</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- Drawings ---------- */
+  function robotSVG(label) {
+    return '<svg viewBox="0 0 120 120" role="img" aria-label="' + (label || "Bolt the robot") + '">' +
+      '<line x1="60" y1="18" x2="60" y2="6" stroke="#0F6E66" stroke-width="4"/>' +
+      '<circle cx="60" cy="7" r="6" fill="#FF7A59"/>' +
+      '<rect x="22" y="18" width="76" height="60" rx="18" fill="#0F6E66"/>' +
+      '<rect x="31" y="28" width="58" height="40" rx="12" fill="#D6F0EC"/>' +
+      '<circle cx="47" cy="45" r="7" fill="#1F2A44"/><circle cx="73" cy="45" r="7" fill="#1F2A44"/>' +
+      '<circle cx="49" cy="43" r="2.2" fill="#fff"/><circle cx="75" cy="43" r="2.2" fill="#fff"/>' +
+      '<path d="M48 57 Q60 66 72 57" stroke="#1F2A44" stroke-width="4" fill="none" stroke-linecap="round"/>' +
+      '<circle cx="38" cy="58" r="4" fill="#FF7A59" opacity=".6"/><circle cx="82" cy="58" r="4" fill="#FF7A59" opacity=".6"/>' +
+      '<rect x="14" y="40" width="8" height="18" rx="4" fill="#0A4D47"/><rect x="98" y="40" width="8" height="18" rx="4" fill="#0A4D47"/>' +
+      '<rect x="34" y="80" width="52" height="34" rx="12" fill="#0F6E66"/>' +
+      '<circle cx="60" cy="96" r="7" fill="#FFD166"/>' +
+      '</svg>';
+  }
+  var SUN = '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="8" fill="#FFB703"/><g stroke="#FFB703" stroke-width="3" stroke-linecap="round"><line x1="20" y1="3" x2="20" y2="8"/><line x1="20" y1="32" x2="20" y2="37"/><line x1="3" y1="20" x2="8" y2="20"/><line x1="32" y1="20" x2="37" y2="20"/><line x1="8" y1="8" x2="11" y2="11"/><line x1="29" y1="29" x2="32" y2="32"/><line x1="8" y1="32" x2="11" y2="29"/><line x1="29" y1="11" x2="32" y2="8"/></g></svg>';
+  var CLOUD = '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="25" cy="15" r="7" fill="#FFB703"/><path d="M10 30 a7 7 0 0 1 2-13.6 a9 9 0 0 1 17 2.6 a5.5 5.5 0 0 1 0 11 z" fill="#B8C4D2"/></svg>';
+  var RAIN = '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M9 24 a7 7 0 0 1 2-13.6 a9 9 0 0 1 17 2.6 a5.5 5.5 0 0 1 0 11 z" fill="#8FA1B5"/><g stroke="#2D7FB0" stroke-width="2.6" stroke-linecap="round"><line x1="13" y1="28" x2="11" y2="34"/><line x1="20" y1="28" x2="18" y2="34"/><line x1="27" y1="28" x2="25" y2="34"/></g></svg>';
+  var MAG = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="#4A5470" stroke-width="2.5"/><line x1="15" y1="15" x2="21" y2="21" stroke="#4A5470" stroke-width="3" stroke-linecap="round"/></svg>';
+
+  /* ---------- The 10 steps of the trip plan ----------
+     answer: "true"  = the clue proves Bolt is right
+             "wrong" = the clue says something different
+             "guess" = the clue does not say
+     Steps 9 and 10 are flip rounds: the child picks the question
+     that makes Bolt prove the answer.                               */
+  var ROUNDS = [
+    {
+      subject: "Everyday maths", kind: "Calendar", step: "Trip day",
+      ask: "Which day next week is free for our farm trip?",
+      bot: "Wednesday 19 March is free. Nothing else is planned that day!",
+      answer: "true", proof: ["cal-wed"],
+      why: "The planner shows Wednesday 19 as the only day with nothing planned.",
+      good: "Wednesday 19 March",
+      clue:
+        '<div class="planner">' +
+        '<h3>Class 6 planner: 17 to 21 March</h3>' +
+        '<div class="row"><div class="d">Mon 17</div><div class="e">Library visit</div></div>' +
+        '<div class="row"><div class="d">Tue 18</div><div class="e">Swimming lesson</div></div>' +
+        '<div class="row" id="cal-wed"><div class="d">Wed 19</div><div class="e">Nothing planned</div></div>' +
+        '<div class="row"><div class="d">Thu 20</div><div class="e">Spelling test</div></div>' +
+        '<div class="row"><div class="d">Fri 21</div><div class="e">Sports day</div></div>' +
+        '</div>'
+    },
+    {
+      subject: "Everyday maths", kind: "Bus timetable", step: "Bus to the farm",
+      ask: "The farm opens at 9:30. Which bus from School gets us there in time?",
+      bot: "Take the 9:20 bus from School. It gets to the farm at 9:25, just in time.",
+      answer: "wrong", proof: ["go-a", "go-b"],
+      why: "The 9:20 bus gets to the farm at 9:55. The 8:50 bus is the one that arrives at 9:25.",
+      good: "The 8:50 bus, at the farm by 9:25",
+      oops: "We took the 9:20 bus and got to the farm at 9:55, after the welcome talk.",
+      clue:
+        '<table class="clue-table">' +
+        '<caption>🚌 Bus 12: School to Oak Hill Farm</caption>' +
+        '<thead><tr><th scope="col">Stop</th><th scope="col">1st bus</th><th scope="col">2nd bus</th><th scope="col">3rd bus</th></tr></thead>' +
+        '<tbody>' +
+        '<tr><th scope="row">School</th><td>8:20</td><td>8:50</td><td id="go-a">9:20</td></tr>' +
+        '<tr><th scope="row">Town Square</th><td>8:30</td><td>9:00</td><td>9:30</td></tr>' +
+        '<tr><th scope="row">Mill Lane</th><td>8:40</td><td>9:10</td><td>9:40</td></tr>' +
+        '<tr><th scope="row">Oak Hill Farm</th><td>8:55</td><td>9:25</td><td id="go-b">9:55</td></tr>' +
+        '</tbody></table>'
+    },
+    {
+      subject: "Reading", kind: "Letter from the farm", step: "Things to do",
+      ask: "Will we get to ride the ponies at the farm?",
+      bot: "Yes! Every child gets a pony ride.",
+      answer: "guess", proof: [],
+      why: "The letter talks about wellies, packed lunches and feeding the goats. It never mentions ponies.",
+      good: "Feeding the goats, like the letter says",
+      oops: "Our poster promised pony rides, but the letter never said there would be any.",
+      clue:
+        '<div class="letter">' +
+        '<h3>A letter from Oak Hill Farm</h3>' +
+        '<p>Dear Class 6,</p>' +
+        '<p>We are so happy you are visiting Oak Hill Farm! Please wear wellies or old trainers, because the paths get muddy. Bring a packed lunch and a water bottle.</p>' +
+        '<p>At the gate, we will give you a bag of food for the goats. You can feed them yourselves.</p>' +
+        '<p>See you soon,<br>Farmer Ana</p>' +
+        '</div>'
+    },
+    {
+      subject: "Geography", kind: "Map", step: "Walk to the farm gate",
+      ask: "We get off the bus. Which way do we walk to the farm gate?",
+      bot: "Walk east, past the duck pond. The farm gate is that way.",
+      answer: "wrong", proof: ["mp-gate", "mp-stop", "mp-compass"],
+      why: "On the map, the farm gate is north of the bus stop. The duck pond is to the east.",
+      good: "Walk north from the bus stop",
+      oops: "We walked east and found the car park. Then we walked back.",
+      clue:
+        '<figure class="figure">' +
+        '<figcaption>Map around Oak Hill Farm</figcaption>' +
+        '<svg viewBox="0 0 360 270" role="img" aria-label="Map around Oak Hill Farm. A compass shows north at the top. The bus stop is at the bottom in the middle. The farm gate is straight up from the bus stop, to the north. The duck pond and the car park are to the east, on the right. The orchard is to the west, on the left.">' +
+        '<rect x="0" y="0" width="360" height="270" rx="14" fill="#EAF4D9"/>' +
+        '<path d="M180 222 V62 M180 222 H300 V214 M180 150 H262" stroke="#D9CBA8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/>' +
+        '<g id="mp-gate"><rect class="halo" x="120" y="8" width="120" height="74" rx="12" fill="#FFF1C2" stroke="#E0A800" stroke-width="5"/>' +
+        '<rect x="132" y="34" width="96" height="6" fill="#8B5E34"/><rect x="132" y="50" width="96" height="6" fill="#8B5E34"/>' +
+        '<rect x="136" y="28" width="6" height="34" fill="#8B5E34"/><rect x="218" y="28" width="6" height="34" fill="#8B5E34"/>' +
+        '<rect x="166" y="30" width="28" height="32" rx="3" fill="#C98B4E"/>' +
+        '<text x="180" y="78" font-size="15" text-anchor="middle" font-weight="700" fill="#1F2A44">Farm gate</text></g>' +
+        '<g id="mp-stop"><rect class="halo" x="128" y="206" width="104" height="58" rx="12" fill="#FFF1C2" stroke="#E0A800" stroke-width="5"/>' +
+        '<rect x="176" y="212" width="5" height="26" fill="#1F2A44"/><rect x="166" y="210" width="26" height="14" rx="3" fill="#2D7FB0"/>' +
+        '<text x="179" y="221" font-size="9" text-anchor="middle" font-weight="700" fill="#fff">BUS</text>' +
+        '<text x="180" y="256" font-size="15" text-anchor="middle" font-weight="700" fill="#1F2A44">Bus stop</text></g>' +
+        '<ellipse cx="295" cy="135" rx="42" ry="26" fill="#7CC6F2"/><circle cx="285" cy="130" r="5" fill="#fff"/><path d="M282 128 l-5 2 5 1z" fill="#FFB703"/>' +
+        '<text x="295" y="178" font-size="14" text-anchor="middle" font-weight="700" fill="#1F2A44">Duck pond</text>' +
+        '<rect x="262" y="196" width="80" height="36" rx="6" fill="#CFD6DE"/>' +
+        '<text x="302" y="219" font-size="14" text-anchor="middle" font-weight="700" fill="#1F2A44">Car park</text>' +
+        '<circle cx="45" cy="120" r="14" fill="#4E9A43"/><circle cx="82" cy="108" r="14" fill="#4E9A43"/><circle cx="62" cy="150" r="14" fill="#4E9A43"/><circle cx="100" cy="142" r="14" fill="#4E9A43"/>' +
+        '<circle cx="45" cy="116" r="3" fill="#E5533D"/><circle cx="84" cy="104" r="3" fill="#E5533D"/><circle cx="64" cy="147" r="3" fill="#E5533D"/>' +
+        '<text x="72" y="185" font-size="14" text-anchor="middle" font-weight="700" fill="#1F2A44">Orchard</text>' +
+        '<g id="mp-compass" transform="translate(314 46)"><circle class="halo" r="37" fill="#FFF1C2" stroke="#E0A800" stroke-width="5"/>' +
+        '<circle r="31" fill="#fff" stroke="#1F2A44" stroke-width="2"/>' +
+        '<path d="M0 -15 L5 0 L0 -3 L-5 0 Z" fill="#B83A2E"/><path d="M0 15 L5 0 L0 3 L-5 0 Z" fill="#4A5470"/>' +
+        '<g font-size="10" font-weight="700" fill="#1F2A44" text-anchor="middle"><text y="-19">N</text><text y="27">S</text><text x="22" y="4">E</text><text x="-22" y="4">W</text></g></g>' +
+        '</svg></figure>'
+    },
+    {
+      subject: "Maths", kind: "Recipe with fractions", step: "Picnic cookies",
+      ask: "There are 24 of us, so we are making a double batch of cookies. How much butter do we need?",
+      bot: "Double ¾ cup is 1½ cups. So we need 1½ cups of butter.",
+      answer: "true", proof: ["rc-butter"],
+      why: "The recipe says ¾ cup for 12 cookies. ¾ + ¾ = 6/4, which is 1½ cups.",
+      good: "A double batch with 1½ cups of butter",
+      clue:
+        '<div class="recipe">' +
+        '<h3>Picnic cookies (makes 12)</h3>' +
+        '<p class="small-label">You need:</p>' +
+        '<ul>' +
+        '<li>2 cups flour</li>' +
+        '<li><span class="frac">½</span> cup sugar</li>' +
+        '<li id="rc-butter"><span class="frac">¾</span> cup soft butter</li>' +
+        '<li>1 egg</li>' +
+        '<li><span class="frac">⅓</span> cup chocolate chips</li>' +
+        '</ul>' +
+        '<p class="small-label">What to do (with an adult):</p>' +
+        '<ol>' +
+        '<li>Mix the butter and sugar.</li>' +
+        '<li>Add the egg, then the flour and chocolate chips.</li>' +
+        '<li>Bake for 12 minutes at 180°C.</li>' +
+        '</ol>' +
+        '</div>'
+    },
+    {
+      subject: "Science", kind: "Animal facts table", step: "Farm quiz sheet",
+      ask: "For our farm quiz sheet: what is a baby goat called?",
+      bot: "A baby goat is called a lamb.",
+      answer: "wrong", proof: ["an-goat", "an-sheep"],
+      why: "The table says a baby goat is called a kid. A lamb is a baby sheep.",
+      good: "A baby goat is called a kid",
+      oops: "Our quiz sheet said a baby goat is a lamb. Farmer Ana smiled and fixed it.",
+      clue:
+        '<table class="clue-table">' +
+        '<caption>🐐 Farm animal facts</caption>' +
+        '<thead><tr><th scope="col">Animal</th><th scope="col">Eats</th><th scope="col">A baby is called</th></tr></thead>' +
+        '<tbody>' +
+        '<tr><th scope="row">Cow</th><td>grass, hay</td><td>calf</td></tr>' +
+        '<tr id="an-goat"><th scope="row">Goat</th><td>grass, leaves, hay</td><td>kid</td></tr>' +
+        '<tr><th scope="row">Pig</th><td>vegetables, grain</td><td>piglet</td></tr>' +
+        '<tr id="an-sheep"><th scope="row">Sheep</th><td>grass</td><td>lamb</td></tr>' +
+        '<tr><th scope="row">Hen</th><td>seeds, insects</td><td>chick</td></tr>' +
+        '</tbody></table>'
+    },
+    {
+      subject: "Science", kind: "Weather forecast", step: "What to pack",
+      ask: "Do we need raincoats on our trip day, Wednesday?",
+      bot: "Yes. The forecast shows rain on Wednesday, so pack raincoats.",
+      answer: "true", proof: ["wx-wed"],
+      why: "The forecast shows a rain cloud on Wednesday, our trip day.",
+      good: "Raincoats for Wednesday's rain",
+      clue:
+        '<div class="weather">' +
+        '<h3>Weather next week</h3>' +
+        '<div class="days" role="list">' +
+        '<div class="day" role="listitem"><b>Mon</b>' + SUN + '<span class="sr-only">Sunny, </span><span class="temp">15°C</span></div>' +
+        '<div class="day" role="listitem"><b>Tue</b>' + CLOUD + '<span class="sr-only">Cloudy, </span><span class="temp">14°C</span></div>' +
+        '<div class="day" role="listitem" id="wx-wed"><b>Wed</b>' + RAIN + '<span class="sr-only">Rain, </span><span class="temp">11°C</span></div>' +
+        '<div class="day" role="listitem"><b>Thu</b>' + CLOUD + '<span class="sr-only">Cloudy, </span><span class="temp">13°C</span></div>' +
+        '<div class="day" role="listitem"><b>Fri</b>' + SUN + '<span class="sr-only">Sunny, </span><span class="temp">16°C</span></div>' +
+        '</div></div>'
+    },
+    {
+      subject: "Science", kind: "Data table", step: "Egg game",
+      ask: "For our egg game: how many eggs will the hens lay on Saturday?",
+      bot: "The hens will lay exactly 14 eggs on Saturday.",
+      answer: "guess", proof: [],
+      why: "The table only shows Monday to Friday. It can't tell us Saturday's number for sure.",
+      good: "Each of us makes our own guess for Saturday",
+      oops: "Our poster said “exactly 14 eggs on Saturday”, but the table can't promise that.",
+      clue:
+        '<table class="clue-table">' +
+        '<caption>🥚 Eggs collected at Oak Hill Farm this week</caption>' +
+        '<thead><tr><th scope="col">Day</th><th scope="col">Eggs</th></tr></thead>' +
+        '<tbody>' +
+        '<tr><th scope="row">Monday</th><td>14</td></tr>' +
+        '<tr><th scope="row">Tuesday</th><td>12</td></tr>' +
+        '<tr><th scope="row">Wednesday</th><td>15</td></tr>' +
+        '<tr><th scope="row">Thursday</th><td>11</td></tr>' +
+        '<tr><th scope="row">Friday</th><td>13</td></tr>' +
+        '</tbody></table>'
+    },
+    {
+      subject: "Everyday maths", kind: "Bus timetable", step: "Bus home",
+      flip: true,
+      ask: "What time does the last bus home leave the farm?",
+      bot: "The last bus home leaves the farm at 3:45.",
+      answer: "true", proof: ["home-a", "home-h"],
+      why: "The timetable shows the last bus leaves Oak Hill Farm at 3:45. Bolt was right this time.",
+      good: "Last bus leaves the farm at 3:45",
+      options: [
+        { q: "Are you really sure, Bolt?", note: "Bolt's sure bar is already full, so Bolt just says yes. A yes doesn't prove anything." },
+        { q: "Where in the timetable does it say 3:45?", good: true },
+        { q: "Can you tell me again?", note: "Saying the same answer again doesn't prove it." }
+      ],
+      goodWhy: "It sends you both to the timetable, and the timetable can prove it.",
+      clue:
+        '<table class="clue-table">' +
+        '<caption>🚌 Bus 12: Oak Hill Farm to School</caption>' +
+        '<thead><tr><th scope="col">Stop</th><th scope="col">1st bus</th><th scope="col">2nd bus</th><th scope="col" id="home-h">Last bus</th></tr></thead>' +
+        '<tbody>' +
+        '<tr><th scope="row">Oak Hill Farm</th><td>2:45</td><td>3:15</td><td id="home-a">3:45</td></tr>' +
+        '<tr><th scope="row">Mill Lane</th><td>3:00</td><td>3:30</td><td>4:00</td></tr>' +
+        '<tr><th scope="row">Town Square</th><td>3:10</td><td>3:40</td><td>4:10</td></tr>' +
+        '<tr><th scope="row">School</th><td>3:20</td><td>3:50</td><td>4:20</td></tr>' +
+        '</tbody></table>'
+    },
+    {
+      subject: "Maths", kind: "Bar chart", step: "First farm talk",
+      flip: true,
+      ask: "Last year's class voted for their favourite farm talk. Which talk should we book first?",
+      bot: "Goats got the most votes last year. Let's book the goat talk first!",
+      answer: "wrong", proof: ["bc-goat", "bc-pig"],
+      why: "The goats bar shows 8 votes. The pigs bar shows 11, the most.",
+      good: "The pig talk, with 11 votes",
+      oops: "We booked the goat talk first, but more of last year's class picked the pigs.",
+      options: [
+        { q: "Do you like goats, Bolt?", note: "That tells you what Bolt likes. It doesn't tell you how the class voted." },
+        { q: "Can you say it in a different way?", note: "New words for the same answer don't prove anything." },
+        { q: "Which bar shows that, and what number is on it?", good: true }
+      ],
+      goodWhy: "It makes Bolt point at the chart and read out a real number.",
+      clue:
+        '<figure class="figure">' +
+        '<figcaption>Last year\'s vote: favourite farm talk</figcaption>' +
+        '<svg viewBox="0 0 340 230" role="img" aria-label="Bar chart of last year\'s vote for the favourite farm talk. Goats 8 votes. Pigs 11 votes. Hens 4 votes. Cows 6 votes.">' +
+        '<g font-size="12" fill="#4A5470" text-anchor="end">' +
+        '<text x="34" y="194">0</text><text x="34" y="156.5">3</text><text x="34" y="119">6</text><text x="34" y="81.5">9</text><text x="34" y="44">12</text></g>' +
+        '<g stroke="#E6DCC8" stroke-width="1.5">' +
+        '<line x1="42" y1="153" x2="330" y2="153"/><line x1="42" y1="115.5" x2="330" y2="115.5"/><line x1="42" y1="78" x2="330" y2="78"/><line x1="42" y1="40.5" x2="330" y2="40.5"/></g>' +
+        '<line x1="42" y1="190.5" x2="330" y2="190.5" stroke="#1F2A44" stroke-width="2"/>' +
+        '<line x1="42" y1="30" x2="42" y2="190.5" stroke="#1F2A44" stroke-width="2"/>' +
+        /* scale: 1 vote = 12.5 px, baseline y = 190.5 */
+        '<g id="bc-goat"><rect x="62" y="90.5" width="46" height="100" rx="4" fill="#FF7A59"/><rect class="halo" x="55" y="67" width="60" height="129" rx="8" fill="none" stroke="#E0A800" stroke-width="5"/></g>' +
+        '<g id="bc-pig"><rect x="132" y="53" width="46" height="137.5" rx="4" fill="#0F6E66"/><rect class="halo" x="125" y="29" width="60" height="167" rx="8" fill="none" stroke="#E0A800" stroke-width="5"/></g>' +
+        '<rect x="202" y="140.5" width="46" height="50" rx="4" fill="#9DB4E0"/>' +
+        '<rect x="272" y="115.5" width="46" height="75" rx="4" fill="#9DB4E0"/>' +
+        '<g font-size="15" font-weight="700" fill="#1F2A44" text-anchor="middle">' +
+        '<text x="85" y="84">8</text><text x="155" y="47">11</text><text x="225" y="134">4</text><text x="295" y="109">6</text></g>' +
+        '<g font-size="14" fill="#1F2A44" text-anchor="middle">' +
+        '<text x="85" y="210">Goats</text><text x="155" y="210">Pigs</text><text x="225" y="210">Hens</text><text x="295" y="210">Cows</text></g>' +
+        '</svg></figure>'
+    }
+  ];
+
+  var LABEL = {
+    "true":  { word: "True",    sub: "The clue proves it",                icon: "✓" },
+    "wrong": { word: "Wrong",   sub: "The clue says something different", icon: "✗" },
+    "guess": { word: "Guessed", sub: "The clue doesn't say",              icon: "?" }
+  };
+  var PRAISE = ["Well checked!", "You spotted it!", "Nice detective work!"];
+
+  var app = document.getElementById("app");
+  var progress = document.getElementById("progress");
+  var progressText = document.getElementById("progressText");
+  var dots = document.getElementById("dots");
+  var idx, score, results;
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  function reset() { idx = 0; score = 0; results = []; }
+
+  function renderDots() {
+    var h = "";
+    for (var i = 0; i < ROUNDS.length; i++) h += '<span class="' + (i < idx ? "done" : i === idx ? "now" : "") + '"></span>';
+    dots.innerHTML = h;
+    progressText.textContent = "Step " + (idx + 1) + " of " + ROUNDS.length;
+  }
+
+  /* The trip plan list. status per step: ok, saved, oops, now, pending */
+  function planHTML(withNow) {
+    return '<ol class="plan">' + ROUNDS.map(function (r, i) {
+      var res = results[i], cls, icon, text;
+      if (res) {
+        cls = res.plan; icon = res.plan === "oops" ? "!" : "✓";
+        text = res.plan === "oops" ? "Oops: " + esc(r.oops) : esc(r.good) + (res.plan === "saved" ? ' <span class="saved-tag">Saved by checking</span>' : "");
+      } else if (withNow && i === idx) { cls = "now"; icon = "✎"; text = "Planning now"; }
+      else { cls = "pending"; icon = String(i + 1); text = "Not planned yet"; }
+      return '<li class="' + cls + '"><span class="pi" aria-hidden="true">' + icon + '</span><span><span class="pl">' + esc(r.step) + '</span><span class="pt">' + text + '</span></span></li>';
+    }).join("") + '</ol>';
+  }
+
+  function start() {
+    progress.hidden = true;
+    app.innerHTML =
+      '<section class="card hero" aria-labelledby="t">' +
+        '<div>' +
+          '<h1 id="t" tabindex="-1">Can you trust the robot?</h1>' +
+          '<p>Class 6 is going on a trip to <strong>Oak Hill Farm</strong>, and you are planning it with <strong>Bolt</strong>, the class robot helper. Bolt answers every question fast and sounds sure every time.</p>' +
+          '<p>But is Bolt right? At each step there is a <strong>clue</strong> you can check: a calendar, a bus timetable, a map, a recipe, a table or a letter. Look at the clue, then choose:</p>' +
+          '<ul class="rules">' +
+            '<li class="r-true"><span class="chip true" aria-hidden="true">✓</span><span><strong>True</strong>: the clue proves it.</span></li>' +
+            '<li class="r-wrong"><span class="chip wrong" aria-hidden="true">✗</span><span><strong>Wrong</strong>: the clue says something different.</span></li>' +
+            '<li class="r-guess"><span class="chip guess" aria-hidden="true">?</span><span><strong>Guessed</strong>: the clue doesn\'t say, so Bolt made it up.</span></li>' +
+          '</ul>' +
+          '<p>If you believe a mistake, something small goes wrong on the trip. If you catch it, you save the plan. In the last two steps, you get to ask Bolt the questions.</p>' +
+          '<button class="big-btn" id="go" type="button">Start planning</button>' +
+        '</div>' +
+        '<div class="bot-big">' + robotSVG("Bolt the robot, smiling") + '</div>' +
+      '</section>';
+    document.getElementById("go").addEventListener("click", function () { reset(); showRound(); });
+  }
+
+  function showRound() {
+    var r = ROUNDS[idx];
+    progress.hidden = false;
+    renderDots();
+
+    var act;
+    if (r.flip) {
+      act =
+        (idx === firstFlip() ? '<p class="flip-banner">New challenge! Now you ask the question. Pick the one that makes Bolt prove the answer.</p>' : '') +
+        '<p class="act-title" id="actq">Which question will make Bolt prove it?</p>' +
+        '<div class="choices" role="group" aria-labelledby="actq">' +
+        r.options.map(function (o, i) {
+          return '<button type="button" class="choice ask" data-i="' + i + '"><span class="ic" aria-hidden="true">?</span><span>“' + esc(o.q) + '”</span></button>';
+        }).join("") + '</div>';
+    } else {
+      act =
+        '<p class="act-title" id="actq">Can you trust Bolt\'s answer?</p>' +
+        '<div class="choices" role="group" aria-labelledby="actq">' +
+        ["true", "wrong", "guess"].map(function (k) {
+          return '<button type="button" class="choice ' + k + '" data-k="' + k + '">' +
+            '<span class="ic" aria-hidden="true">' + LABEL[k].icon + '</span>' +
+            '<span><span class="t">' + LABEL[k].word + '</span><span class="s">' + LABEL[k].sub + '</span></span></button>';
+        }).join("") + '</div>' +
+        '<p class="hint">Look at the clue before you choose.</p>';
+    }
+
+    var clueBody = r.flip
+      ? '<div class="clue locked" id="clue"><div class="clue-inner" id="clueInner" aria-hidden="true">' + r.clue + '</div><p class="lock-note"><span>Bolt has this clue. Pick a question to make Bolt show it.</span></p></div>'
+      : '<div class="clue" id="clue"><div class="clue-inner" id="clueInner">' + r.clue + '</div></div>';
+
+    app.innerHTML =
+      '<div class="round"><div class="col">' +
+        '<section class="card ask-panel" aria-labelledby="rq">' +
+          '<p class="round-label">Step ' + (idx + 1) + ' · ' + esc(r.subject) + '</p>' +
+          '<p class="step">Trip plan: <strong>' + esc(r.step) + '</strong></p>' +
+          '<h1 class="kid-q" id="rq" tabindex="-1"><span class="you">You ask</span>' + esc(r.ask) + '</h1>' +
+          '<div class="bot-row">' + robotSVG("Bolt the robot") +
+            '<div class="bubble"><b>Bolt says</b>' + esc(r.bot) +
+              '<div class="meter"><span class="ml">How sure I am</span>' +
+              '<div class="bar" role="meter" aria-label="How sure Bolt is" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-valuetext="100 percent sure"><i></i></div>' +
+              '<span class="mv" aria-hidden="true">100%</span></div>' +
+            '</div>' +
+          '</div>' +
+        '</section>' +
+        '<section class="card act-panel" aria-label="Your choice">' + act +
+          '<div class="feedback" id="fb" hidden aria-live="polite"></div>' +
+        '</section></div><div class="col">' +
+        '<section class="card clue-panel" aria-label="The clue: ' + esc(r.kind) + '">' +
+          '<p class="clue-head">' + MAG + 'The clue · ' + esc(r.kind) + '</p>' + clueBody +
+        '</section>' +
+        '<section class="card plan-panel" aria-label="Our trip plan">' +
+          '<h2>🗒️ Our trip plan</h2><div id="plan">' + planHTML(true) + '</div>' +
+        '</section>' +
+      '</div></div>';
+
+    Array.prototype.forEach.call(app.querySelectorAll(".choice"), function (b) {
+      b.addEventListener("click", function () {
+        if (r.flip) chooseQuestion(+b.getAttribute("data-i")); else choose(b.getAttribute("data-k"));
+      });
+    });
+    document.getElementById("rq").focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  }
+
+  function firstFlip() { for (var i = 0; i < ROUNDS.length; i++) if (ROUNDS[i].flip) return i; return -1; }
+
+  function lockButtons(markFn) {
+    var btns = app.querySelectorAll(".choice");
+    if (btns[0].getAttribute("aria-disabled") === "true") return false;
+    Array.prototype.forEach.call(btns, function (b) { b.setAttribute("aria-disabled", "true"); markFn(b); });
+    return true;
+  }
+
+  function showProof(r) {
+    var clue = document.getElementById("clue");
+    clue.classList.remove("locked");
+    document.getElementById("clueInner").removeAttribute("aria-hidden");
+    r.proof.forEach(function (id) { var el = document.getElementById(id); if (el) el.classList.add("proof"); });
+    if (r.answer === "guess") clue.classList.add("nothing");
+  }
+
+  function planNews(r, plan, extra) {
+    if (plan === "oops") {
+      return '<div class="plan-news oops"><span class="chip oops" aria-hidden="true">!</span><span><strong>Trip plan: oops!</strong> ' + esc(r.oops) + '</span></div>';
+    }
+    return '<div class="plan-news good"><span class="chip ok" aria-hidden="true">✓</span><span><strong>' +
+      (plan === "saved" ? "Plan saved!" : "Trip plan:") + '</strong> ' + esc(r.good) + '.' + (extra ? " " + extra : "") + '</span></div>';
+  }
+
+  function finishRound(html) {
+    var fb = document.getElementById("fb");
+    var last = idx === ROUNDS.length - 1;
+    fb.innerHTML = html + '<button type="button" class="big-btn" id="next">' + (last ? "See our trip" : "Next step") + '</button>';
+    fb.hidden = false;
+    document.getElementById("plan").innerHTML = planHTML(false);
+    var next = document.getElementById("next");
+    next.addEventListener("click", function () { if (last) end(); else { idx++; showRound(); } });
+    next.focus({ preventScroll: true });
+    fb.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }
+
+  /* Normal round: True / Wrong / Guessed */
+  function choose(k) {
+    var r = ROUNDS[idx];
+    if (!lockButtons(function (b) {
+      var bk = b.getAttribute("data-k");
+      if (bk === k) { b.classList.add("picked"); b.setAttribute("aria-pressed", "true"); }
+      if (bk === r.answer) b.classList.add("answer");
+    })) return;
+
+    var exact = (k === r.answer);
+    var believed = (k === "true");
+    var plan = r.answer === "true" ? "ok" : (believed ? "oops" : "saved");
+    if (exact) score++;
+    results.push({ pick: k, exact: exact, plan: plan });
+    showProof(r);
+
+    var title = exact ? PRAISE[idx % 3] : (plan === "oops" ? "Good try." : "Nearly!");
+    var extra = (r.answer === "true" && !believed) ? "You checked twice, and this time Bolt was right." : "";
+    finishRound(
+      '<h2>' + title + '</h2>' +
+      '<p class="verdict">The right choice: <span class="tag ' + r.answer + '">' + LABEL[r.answer].word + '</span>' +
+        (exact ? '' : '<br>You picked: <span class="tag ' + k + '">' + LABEL[k].word + '</span>') + '</p>' +
+      '<p>' + esc(r.why) + '</p>' +
+      planNews(r, plan, extra)
+    );
+  }
+
+  /* Flip round: pick the question that makes Bolt prove it */
+  function chooseQuestion(i) {
+    var r = ROUNDS[idx];
+    var opt = r.options[i];
+    var goodIdx = 0;
+    r.options.forEach(function (o, j) { if (o.good) goodIdx = j; });
+    if (!lockButtons(function (b) {
+      var bi = +b.getAttribute("data-i");
+      if (bi === i) { b.classList.add("picked"); b.setAttribute("aria-pressed", "true"); }
+      if (bi === goodIdx) b.classList.add("answer");
+    })) return;
+
+    var good = !!opt.good;
+    var plan = good ? (r.answer === "true" ? "ok" : "saved") : (r.answer === "true" ? "ok" : "oops");
+    if (good) score++;
+    results.push({ pick: i, exact: good, plan: plan });
+    showProof(r);
+
+    var html;
+    if (good) {
+      html = '<h2>Great question!</h2>' +
+        '<p>' + esc(r.goodWhy) + '</p>' +
+        '<p><strong>Bolt points at the clue.</strong> ' + esc(r.why) + '</p>';
+    } else {
+      html = '<h2>Bolt says: <span class="quote">“Yes! I\'m 100% sure!”</span></h2>' +
+        '<p>' + esc(opt.note) + '</p>' +
+        '<p>A question that makes Bolt prove it: <strong>“' + esc(r.options[goodIdx].q) + '”</strong> ' + esc(r.goodWhy) + '</p>' +
+        '<p><strong>Here is the clue.</strong> ' + esc(r.why) + '</p>';
+    }
+    finishRound(html + planNews(r, plan, (!good && r.answer === "true") ? "Lucky this time!" : ""));
+  }
+
+  function end() {
+    progress.hidden = true;
+    var n = ROUNDS.length;
+    var saved = 0, oops = 0, ok = 0;
+    results.forEach(function (x) { if (x.plan === "saved") saved++; else if (x.plan === "oops") oops++; else ok++; });
+    var c = { "true": 0, wrong: 0, guess: 0 };
+    ROUNDS.forEach(function (r) { c[r.answer]++; });
+    var msg = score === n ? "You are a careful checker. Bolt could not fool you once."
+            : score >= 8 ? "You are a careful checker. You caught almost everything."
+            : score >= 6 ? "You caught most of Bolt's mistakes and guesses."
+            : "Checking takes practice. Play again and look for the exact words in each clue.";
+    var tripLine = oops === 0
+      ? "The trip is ready, with no oops moments. You saved the plan " + saved + " times by checking."
+      : "The trip is ready. You saved the plan " + saved + " times by checking, and there " + (oops === 1 ? "was 1 small oops" : "were " + oops + " small oops moments") + ". Play again to fix " + (oops === 1 ? "it" : "them") + ".";
+
+    app.innerHTML =
+      '<section class="card end" aria-labelledby="et">' +
+        '<div class="end-top">' +
+          robotSVG("Bolt the robot, waving goodbye").replace("<svg ", '<svg style="width:110px;height:110px" ') +
+          '<h1 id="et" tabindex="-1">Trip planned!</h1>' +
+          '<p class="score">' + score + ' / ' + n + '</p>' +
+          '<p>' + msg + '</p>' +
+        '</div>' +
+        '<div class="end-grid">' +
+          '<div class="note-card">' +
+            '<h2>Did you see Bolt\'s sure bar?</h2>' +
+            '<p>Bolt\'s “How sure I am” bar was full in every step, even when Bolt was wrong or guessing. Bolt was right ' + c["true"] + ' times, wrong ' + c.wrong + ' times, and guessed ' + c.guess + ' times.</p>' +
+            '<p>So the bar could not tell you which answers to trust. The clues could.</p>' +
+            '<p>' + tripLine + '</p>' +
+          '</div>' +
+          '<div><h2 style="margin:0 0 8px;font-size:20px">🗒️ Our trip to Oak Hill Farm</h2>' + planHTML(false) + '</div>' +
+        '</div>' +
+        '<div class="takeaway"><strong>Check before you believe.</strong>' +
+          'When any helper tells you something, a robot, a website or a person, ask: <em>where does it say that?</em> Then look for it yourself.</div>' +
+        '<p class="center"><button type="button" class="big-btn" id="again">Plan it again</button></p>' +
+      '</section>';
+    document.getElementById("again").addEventListener("click", function () { reset(); showRound(); });
+    document.getElementById("et").focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  }
+
+  reset();
+  start();
+})();
+</script>
+</body>
+</html>

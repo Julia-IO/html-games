@@ -1,0 +1,17 @@
+# HTML Games
+
+Self-contained HTML games, published with GitHub Pages so they can be linked from Substack posts.
+
+Site: https://julia-io.github.io/html-games/
+
+## Games
+
+| Game | Link | Author | License |
+|---|---|---|---|
+| Can you trust the robot? | https://julia-io.github.io/html-games/can-you-trust-the-robot/ | Yevheniya ([@motherusingai](https://substack.com/@motherusingai), [Mother Using AI](https://motherusingai.substack.com)) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+
+## Adding a game
+
+1. Make a folder named after the game, e.g. `my-game/`, and put the game in it as `index.html`.
+2. Credit the author in the game and add a row above and an entry in the root `index.html`.
+3. Commit and push. The game appears at `https://julia-io.github.io/html-games/my-game/` within a minute or two.
