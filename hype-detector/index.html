@@ -1,0 +1,1478 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1a1c2c">
+<meta name="description" content="A pixel game: scan for clues and decide if a new invention is proven, not proven yet, or hype.">
+<meta name="author" content="Deeptech Decoded">
+<title>Hype detector</title>
+<style>
+  @font-face { font-family: "Press Start 2P"; src: url(data:font/woff2;base64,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) format("woff2"); font-display: swap; }
+  @font-face { font-family: "VT323"; src: url(data:font/woff2;base64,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) format("woff2"); font-display: swap; }
+
+  :root {
+    --ink: #1a1c2c;
+    --night: #29366f;
+    --panel: #252a45;
+    --panel-hi: #333c57;
+    --panel-on: #1f4a4f;
+    --panel-weak: #4a2430;
+    --floor-a: #3b4466;
+    --floor-b: #2c3350;
+    --stone: #566c86;
+    --text: #f4f4f4;
+    --muted: #94b0c2;
+    --yellow: #ffcd75;
+    --yellow-deep: #c9934a;
+    --red: #b13e53;
+    --orange: #ef7d57;
+    --lime: #a7f070;
+    --green: #38b764;
+    --cyan: #73eff7;
+    --shade: rgba(0, 0, 0, 0.35);
+    --px: 4px;
+    --font-pixel: "Press Start 2P", ui-monospace, monospace;
+    --font-read: "VT323", ui-monospace, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html { background: var(--ink); -webkit-text-size-adjust: 100%; }
+  body { margin: 0; color: var(--text); font: 24px/1.1 var(--font-read); -webkit-font-smoothing: none; }
+  h1, p { margin: 0; }
+  button {
+    font: inherit; color: inherit; border: 0; cursor: pointer;
+    touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+  }
+  button:disabled { cursor: default; }
+  button:focus-visible { outline: 3px dashed var(--yellow); outline-offset: 6px; }
+  canvas.px { display: block; flex-shrink: 0; height: auto; image-rendering: pixelated; }
+  .scene canvas.px { max-width: 100%; }
+
+  .app {
+    max-width: 560px; margin: 0 auto;
+    padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  }
+  .section { margin-top: 18px; }
+  .center { text-align: center; }
+  .row { display: flex; justify-content: center; align-items: flex-end; gap: 12px; }
+  .row--mid { align-items: center; }
+  .showcase { margin: 24px 0 18px; }
+
+  .edge {
+    --edge: var(--ink);
+    --depth: 0 0 0 transparent;
+    margin: var(--px);
+    box-shadow:
+      0 calc(var(--px) * -1) 0 var(--edge), 0 var(--px) 0 var(--edge),
+      calc(var(--px) * -1) 0 0 var(--edge), var(--px) 0 0 var(--edge),
+      inset var(--depth);
+  }
+  .box {
+    background: var(--panel);
+    margin: calc(var(--px) * 2);
+    box-shadow:
+      0 calc(var(--px) * -1) 0 var(--ink), 0 var(--px) 0 var(--ink),
+      calc(var(--px) * -1) 0 0 var(--ink), var(--px) 0 0 var(--ink),
+      0 calc(var(--px) * -2) 0 var(--muted), 0 calc(var(--px) * 2) 0 var(--muted),
+      calc(var(--px) * -2) 0 0 var(--muted), calc(var(--px) * 2) 0 0 var(--muted);
+  }
+  .press:not(:disabled):active { transform: translateY(3px); }
+
+  .btn {
+    --depth: 0 -6px 0 var(--yellow-deep);
+    display: block; width: calc(100% - 8px);
+    padding: 16px 20px; background: var(--yellow); color: var(--ink);
+    font: 14px/1.4 var(--font-pixel);
+  }
+  .btn:active { --depth: 0 -2px 0 var(--yellow-deep); }
+  .btn--ghost { --depth: 0 -6px 0 var(--shade); background: var(--panel-hi); color: var(--text); }
+  .btn + .btn { margin-top: 14px; }
+
+  .tile {
+    --depth: 0 -4px 0 var(--shade);
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 10px 8px; background: var(--panel);
+    font-size: 22px; line-height: 1; text-align: left;
+  }
+  .tile.is-on { --edge: var(--cyan); --depth: 0 0 0 transparent; background: var(--panel-on); }
+  .tile.is-on.is-weak { --edge: var(--orange); background: var(--panel-weak); }
+  .tile:disabled:not(.is-on) { opacity: 0.35; }
+  @media (hover: hover) { .tile:not(:disabled):not(.is-on):hover { background: var(--panel-hi); } }
+
+  .title { font: 30px/1.3 var(--font-pixel); text-align: center; color: var(--yellow); text-shadow: 4px 4px 0 var(--red); margin: 12px 0 6px; }
+  .title--sm { font-size: 22px; }
+  .tagline { font-size: 26px; text-align: center; }
+  .label { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 0 4px 10px; font: 10px/1.5 var(--font-pixel); color: var(--muted); }
+  .label--center { justify-content: center; }
+  .meta { margin: 14px 0; font-size: 20px; text-align: center; color: var(--muted); }
+  .byline { margin-top: 22px; font-size: 20px; text-align: center; color: var(--muted); }
+  .byline a { color: var(--yellow); text-decoration: none; border-bottom: 2px solid currentColor; }
+
+  .hud { white-space: nowrap; display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; font: 11px/1.5 var(--font-pixel); }
+  .hud-stat { display: flex; align-items: center; gap: 6px; }
+  .hud-sound { min-height: 44px; padding: 0 4px; background: none; color: var(--muted); font: inherit; }
+  .progress { display: flex; gap: 4px; margin-bottom: 14px; }
+  .progress span { flex: 1; height: 8px; background: var(--panel-hi); }
+  .progress .is-done { background: var(--green); }
+  .progress .is-now { background: var(--yellow); }
+
+  .stage {
+    position: relative; overflow: hidden; padding: 14px 14px 0;
+    background:
+      linear-gradient(var(--ink), var(--ink)) 0 calc(100% - 44px) / 100% 4px no-repeat,
+      repeating-linear-gradient(90deg, transparent 0 44px, rgba(0, 0, 0, 0.18) 44px 48px) 0 0 / 100% calc(100% - 44px) no-repeat,
+      linear-gradient(var(--night), var(--night)) 0 0 / 100% calc(100% - 44px) no-repeat,
+      repeating-conic-gradient(var(--floor-a) 0 25%, var(--floor-b) 0 50%) 0 0 / 32px 32px;
+  }
+  .bubble { position: relative; margin: 4px 4px 22px; padding: 12px 14px; background: var(--text); color: var(--ink); font-size: 26px; line-height: 1.05; }
+  .bubble::after {
+    content: ""; position: absolute; left: 48px; bottom: -16px; width: 12px; height: 12px; background: var(--text);
+    box-shadow: -4px 4px 0 var(--ink), 4px 0 0 var(--ink), -4px 8px 0 var(--ink), 0 4px 0 var(--text);
+  }
+  .bubble-source { display: block; margin-top: 8px; font: 9px/1.5 var(--font-pixel); color: var(--stone); }
+  .scene { position: relative; display: flex; justify-content: space-between; align-items: flex-end; height: 150px; padding: 0 4px 30px; }
+  .hero { min-width: 0; animation: bob 1.2s steps(2) infinite; }
+  .hero--late { animation-delay: 0.6s; }
+  .hero-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .hero-card { flex-direction: column; gap: 10px; padding: 16px 8px 12px; font: 12px/1.4 var(--font-pixel); }
+  .pedestal { position: relative; display: flex; flex-direction: column; align-items: center; }
+  .pedestal-item { margin-bottom: 6px; animation: float 1.6s steps(3) infinite; }
+  .pedestal-base { width: 80px; height: 28px; background: var(--stone); box-shadow: 0 -4px 0 var(--ink), -4px 0 0 var(--ink), 4px 0 0 var(--ink), inset 0 6px 0 var(--muted); }
+
+  .tag { padding: 6px 8px; border: 4px solid currentColor; font: 12px/1.5 var(--font-pixel); white-space: nowrap; }
+  .tag--proven { color: var(--lime); }
+  .tag--notyet { color: var(--yellow); }
+  .tag--hype { color: var(--orange); }
+  .tag--sm { padding: 4px 6px; border-width: 3px; font-size: 10px; }
+  .stamp {
+    position: absolute; top: 34px; left: 50%; padding: 10px; font-size: 15px;
+    background: rgba(26, 28, 44, 0.85);
+    transform: translateX(-50%) rotate(-12deg);
+    animation: slam 280ms steps(4) both;
+  }
+  .is-shaking { animation: shake 240ms steps(4); }
+
+  .scan-pips { display: flex; gap: 6px; }
+  .scan-pips i { width: 14px; height: 18px; background: var(--lime); box-shadow: inset 0 -4px 0 var(--green); }
+  .scan-pips .is-used { background: var(--panel-hi); box-shadow: none; }
+  .tools { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .tools .tile { flex-direction: column; gap: 6px; padding: 10px 4px 8px; font-size: 20px; text-align: center; }
+  .clues { display: grid; gap: 12px; }
+  .tools + .clues:not(:empty) { margin-top: 14px; }
+  .clue { display: flex; align-items: center; gap: 12px; padding: 10px 12px; animation: pop 200ms steps(3) both; }
+  .clue.is-key { background: var(--panel-on); }
+
+  .verdicts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .verdict { margin: 4px; padding: 14px 4px; background: var(--panel); border: 4px solid currentColor; box-shadow: 0 0 0 4px var(--ink); font: 11px/1.5 var(--font-pixel); }
+  .verdict:disabled { opacity: 0.3; }
+
+  .result { padding: 18px 14px; text-align: center; }
+  .result-score { display: flex; justify-content: center; align-items: center; gap: 12px; font: 26px/1.3 var(--font-pixel); }
+  .result-score--sm { font-size: 18px; }
+  .is-best { color: var(--lime); }
+  .is-okay { color: var(--yellow); }
+  .is-miss { color: var(--orange); }
+  .result-head { margin-top: 12px; font: 12px/1.6 var(--font-pixel); }
+  .result-why { margin-top: 12px; font-size: 26px; }
+
+  .list { display: grid; gap: 12px; padding: 16px; }
+  .list-item { display: flex; align-items: center; gap: 14px; }
+  .list-num { min-width: 18px; font: 12px/1 var(--font-pixel); color: var(--yellow); }
+  .total { margin-top: 8px; font: 40px/1.2 var(--font-pixel); text-align: center; color: var(--yellow); }
+  .stars { margin-top: 10px; font: 14px/1 var(--font-pixel); }
+  .rank { margin: 14px 0 6px; font: 16px/1.5 var(--font-pixel); text-align: center; }
+  .unlock { margin-bottom: 10px; font: 11px/1.5 var(--font-pixel); text-align: center; color: var(--cyan); animation: blink 1s steps(2) infinite; }
+
+  .gadgets { display: grid; grid-template-columns: repeat(auto-fit, minmax(70px, 1fr)); gap: 12px; }
+  .promises { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .promises .tile { justify-content: flex-start; min-height: 64px; }
+  .secrets { display: grid; gap: 14px; }
+  .secret { display: grid; grid-template-columns: 44px 1fr 1fr; gap: 8px; align-items: center; }
+  .secret .tile { justify-content: flex-start; min-height: 60px; font-size: 20px; }
+  .looks { margin-top: 14px; white-space: nowrap; display: flex; justify-content: center; align-items: center; gap: 18px; font: 12px/1 var(--font-pixel); }
+  .looks .tile { padding: 12px 16px; font: 14px/1 var(--font-pixel); }
+  .answer { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; font: 11px/1.5 var(--font-pixel); }
+
+  @keyframes bob { 50% { transform: translateY(-4px); } }
+  @keyframes float { 50% { transform: translateY(-6px); } }
+  @keyframes pop { from { opacity: 0; transform: scale(0.9); } }
+  @keyframes blink { 50% { opacity: 0.4; } }
+  @keyframes slam {
+    from { opacity: 0; transform: translateX(-50%) rotate(-12deg) scale(2.6); }
+    to { opacity: 1; transform: translateX(-50%) rotate(-12deg) scale(1); }
+  }
+  @keyframes shake {
+    25% { transform: translate(-4px, 2px); }
+    50% { transform: translate(4px, -2px); }
+    75% { transform: translate(-2px, 0); }
+  }
+
+  @media (max-width: 400px) {
+    .title { font-size: 24px; }
+    .title--sm { font-size: 20px; }
+    .tools { grid-template-columns: repeat(2, 1fr); }
+    .verdict { font-size: 10px; }
+    .promises { grid-template-columns: 1fr; }
+    .secret { grid-template-columns: 36px 1fr 1fr; }
+  }
+  @media (max-width: 360px) {
+    .hud { font-size: 9px; }
+    .looks { gap: 10px; font-size: 10px; }
+    .secret { grid-template-columns: 1fr 1fr; }
+    .secret > canvas { grid-column: 1 / -1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<main class="app" id="app" aria-live="polite"></main>
+<script>
+const PALETTE = {
+  k: "#1a1c2c", m: "#5d275d", r: "#b13e53", o: "#ef7d57", y: "#ffcd75", G: "#a7f070",
+  g: "#38b764", b: "#3b5dc9", c: "#41a6f6", C: "#73eff7", w: "#f4f4f4", l: "#94b0c2",
+  n: "#566c86", d: "#333c57", P: "#ef8fa8",
+};
+
+const SPRITES = {
+  battery: { mirror: true, rows: [
+    "......nn", "....nnnn", "....nddd", "....nGGG", "....nggg", "....nddd", "....nGGG",
+    "....nggg", "....nddd", "....nGGG", "....nggg", "....nddd", "....nnnn",
+  ] },
+  solar: { mirror: true, rows: [
+    ".lllllll", ".lbblbbl", ".lbblbbl", ".lllllll", ".lbblbbl", ".lbblbbl", ".lllllll",
+    ".lbblbbl", ".lbblbbl", ".lllllll", ".......n", ".......n", ".....nnn",
+  ] },
+  robot: { mirror: true, rows: [
+    ".......y", ".......n", "...nnnnn", "...nllll", "...nlkll", "...nllll", "...nllrr",
+    "...nnnnn", "......nn", "..nnnnnn", "nnnlllll", "n.nlllyy", "n.nlllll", "r.nnnnnn",
+    "...nn...", "..nnn...",
+  ] },
+  quantum: { mirror: true, rows: [
+    "...n.n.n", "...n.n.n", ".mmmmmmm", "nmmmmmmm", ".mmmmmmC", "nmmmmmCC", ".mmmmCCw",
+    "nmmmmmCC", ".mmmmmmC", "nmmmmmmm", ".mmmmmmm", "...n.n.n", "...n.n.n",
+  ] },
+  fusion: { mirror: true, rows: [
+    ".......y", "........", ".....ooo", "....oyyy", "...oyyww", "..yoyyww", "...oyyyy",
+    "...oyyyy", "..yoyyyy", "...ooyyy", "....oooo", ".....ooo", "........", ".......y",
+  ] },
+  blood: { rows: [
+    ".......rr.......", ".......rr.......", "......rrrr......", "......rrrr......",
+    ".....rrrrrr.....", "....rrrrrrrr....", "...rrwrrrrrrr...", "...rwrrrrrrrr...",
+    "..rrwrrrrrrrrr..", "..rrrrrrrrrrrr..", "..rrrrrrrrrrmr..", "...rrrrrrrrmr...",
+    "....rrrrrrmm....", ".....rrrrrr.....",
+  ] },
+  water: { mirror: true, rows: [
+    "........", ".....www", "...wwwww", ".wwwwwww", "wwwwwwww", "wwwwwwww", ".lllllll",
+    "........", "..c...c.", "..c...c.", "....c...", "....c...", "..c.....",
+  ] },
+  photo: { rows: [
+    "nnnnnnnnnnnnnnnn", "nccccccccccyyccn", "nccccccccccyyccn", "nccccgcccccccccn",
+    "ncccgggcccccgccn", "nccgggggcccgggcn", "ncgggggggcgggggn", "nggggggggggggggn",
+    "nnnnnnnnnnnnnnnn", "................", ".....wwwwww.....", "...wwwbkkbwww...",
+    ".....wwwwww.....",
+  ] },
+  mystery: { rows: [
+    "nnnnnnnnnnnn", "nyyyyyyyyyyn", "nyyykkkkyyyn", "nyykyyyykyyn", "nyyyyyyykyyn",
+    "nyyyyykkyyyn", "nyyyykyyyyyn", "nyyyyyyyyyyn", "nyyyykyyyyyn", "nyyyyyyyyyyn",
+    "nnnnnnnnnnnn",
+  ] },
+  who: { rows: [
+    "..nnn.......", ".nwccn......", "nwccccn.....", "ncccccn.....", "ncccccn.....",
+    ".ncccn......", "..nnn.oo....", ".......oo...", "........oo..", ".........oo.",
+  ] },
+  compare: { mirror: true, rows: [".....n", ".nnnnn", ".n...n", ".n...n", "yyy..n", ".....n", "....nn", "...nnn"] },
+  outside: { mirror: true, rows: ["....gg", "...ggg", "..gggg", ".ggggg", "gggggg", ".ggggg", ".....o", ".....o", "GGGGGG"] },
+  physics: { mirror: true, rows: ["...nnn", "....ww", "....ww", "...www", "..wwww", ".wGGGG", "wGGGwG", "wGGGGG", ".wwwww"] },
+  rocket: { mirror: true, rows: [
+    ".......r", "......rr", "......ww", ".....www", ".....wwc", ".....wwc", ".....www",
+    ".....www", "....rwww", "...rrwww", "..rrrwww", "..rr.nnn", "......oy", ".......y",
+  ] },
+  dna: { rows: [
+    "b........r", ".bwwwwwwr.", "..b....r..", "...bwwr...", "....br....", "....rb....",
+    "...rwwb...", "..r....b..", ".rwwwwwwb.", "r........b", ".rwwwwwwb.", "..r....b..",
+    "...rwwb...", "....rb....", "....br....",
+  ] },
+  car: { rows: [
+    "....rrrrrrr.....", "...rccrrccr.....", "..rcccrrcccr....", "rrrrrrrrrrrrrrr.",
+    "rrrrrrrrrrrrrrry", "rrrrrrrrrrrrrrrr", ".dddd......dddd.", ".dnnd......dnnd.",
+    "..dd........dd..",
+  ] },
+  phone: { rows: [
+    ".dddddddd.", "dccccccccd", "dcwccccccd", "dccccccccd", "dccccccccd", "dccccccccd",
+    "dccccccccd", "dccccccccd", "dccccccccd", "dccccccccd", "dccccccccd", "dddddddddd",
+    "ddddnndddd", ".dddddddd.",
+  ] },
+  brain: { mirror: true, rows: [
+    "....PPPP", "..PPPPPr", ".PPrPPPr", "PPPPrPPr", "PrPPPPPr", "PPPrrPPr", ".PPPPPPr",
+    "..PPPrPr", "....PPPP",
+  ] },
+  star: { rows: [
+    ".....y.....", "....yyy....", "....yyy....", "yyyyyyyyyyy", ".yyyyyyyyy.",
+    "..yyyyyyy..", "..yyyyyyy..", ".yyyy.yyyy.", ".yyy...yyy.",
+  ] },
+};
+
+const FACE = ["hhskkkksss", "hhssweesss", "hhsseeesss", "hhssEEEsss", "hhsPPsssss"];
+const LIPS = ["hh", ".."];
+const NECK = ["....ssssss", "........ss"];
+
+const MOUTHS = {
+  idle: ["ssssssss", "sssssssk"],
+  happy: ["sssssskr", "sssssssk"],
+  sad: ["sssssssk", "ssssssks"],
+};
+
+const HEROES = {
+  boy: {
+    label: "Kai",
+    frame: "",
+    hair: [".........h", "....hhhhhh", "..hhhhhhhh", ".hhhhHHhhh", "hhhhhhhhhh", "hhhhhhhhhh", "hhhhshhhhs", "hhhsshhsss"],
+    body: ["....xxxxww", "...xxxxxxx", "..sxxxxxxx", "....pppppp", ".....ss...", "....kkk..."],
+  },
+  girl: {
+    label: "Rin",
+    frame: "hh",
+    hair: [
+      "..bb........", ".bbbb..hhhhh", "..bbhhhhhhhh", "..hhhhhHHhhh",
+      ".hhhhhhhhhhh", "hhhhhhhhhhhh", "hhhhhhhhhhhs", "hhhhhhhhhhhh",
+    ],
+    body: ["hh....xxxxww", ".h...xxxxxxx", ".h..sxxxxxxx", "......pppppp", ".....ppppppp", ".......ss...", "......kkk..."],
+  },
+};
+
+const GENDERS = Object.keys(HEROES);
+
+const heroRows = (hero, [upper, lower]) => [
+  ...hero.hair,
+  ...FACE.map((row) => hero.frame + row),
+  hero.frame + LIPS[0] + upper,
+  hero.frame + LIPS[1] + lower,
+  ...NECK.map((row) => hero.frame + row),
+  ...hero.body,
+];
+
+for (const [gender, hero] of Object.entries(HEROES)) {
+  for (const [mood, mouth] of Object.entries(MOUTHS)) {
+    SPRITES[`${gender}-${mood}`] = { mirror: true, rows: heroRows(hero, mouth) };
+  }
+}
+
+const LOOKS = [
+  { h: "#ef7d57", H: "#ffcd75", s: "#ffe3cf", e: "#29366f", E: "#41a6f6", x: "#41a6f6", p: "#29366f", b: "#b13e53" },
+  { h: "#f28cb1", H: "#ffd6e5", s: "#ffe3cf", e: "#5d275d", E: "#b06ad8", x: "#ffcd75", p: "#b13e53", b: "#3b5dc9" },
+  { h: "#29366f", H: "#3b5dc9", s: "#f4c39e", e: "#1a1c2c", E: "#b13e53", x: "#b13e53", p: "#333c57", b: "#ffcd75" },
+  { h: "#ffcd75", H: "#fff3c9", s: "#ffe3cf", e: "#257179", E: "#38b764", x: "#38b764", p: "#29366f", b: "#ef7d57" },
+  { h: "#41a6f6", H: "#73eff7", s: "#e0ac69", e: "#29366f", E: "#73eff7", x: "#5d275d", p: "#1a1c2c", b: "#f28cb1" },
+  { h: "#4a3a5c", H: "#8a78a8", s: "#c68642", e: "#5d275d", E: "#ef7d57", x: "#ffcd75", p: "#257179", b: "#73eff7" },
+  { h: "#6b3e2e", H: "#a86b3c", s: "#8d5524", e: "#1a1c2c", E: "#ffcd75", x: "#3b5dc9", p: "#333c57", b: "#ffcd75" },
+  { h: "#b06ad8", H: "#e3b8f5", s: "#f4c39e", e: "#5d275d", E: "#ef8fa8", x: "#a7f070", p: "#29366f", b: "#ef8fa8" },
+];
+
+const TOOLS = [
+  { id: "who", name: "Who tested it?", short: "Who tested?" },
+  { id: "compare", name: "Compared to what?", short: "Compared to?" },
+  { id: "outside", name: "Works outside the lab?", short: "Real world?" },
+  { id: "physics", name: "Does science allow it?", short: "Science OK?" },
+];
+
+const VERDICTS = [
+  { id: "proven", name: "Proven" },
+  { id: "notyet", name: "Not yet" },
+  { id: "hype", name: "Hype" },
+];
+
+const CASES = [
+  {
+    item: "battery", source: "Gadget seller", claim: "My battery charges itself. Forever!",
+    best: "hype", okay: null, key: "physics",
+    clues: {
+      who: "Only the seller. No outside lab has seen it.",
+      compare: "Normal batteries last about a day.",
+      outside: "Coming next year, they say.",
+      physics: "Energy can't come from nothing. Something has to put it in.",
+    },
+    why: "A forever battery breaks the laws of physics.",
+  },
+  {
+    item: "solar", source: "Lab scientist", claim: "My solar cell turns 34% of sunlight into power. World record!",
+    best: "proven", okay: "notyet", key: "who",
+    clues: {
+      who: "An independent lab measured it.",
+      compare: "Roof panels: about 20%. Old record: 33%.",
+      outside: "It's stamp-sized. Roofs will take years.",
+      physics: "Scientists calculate this kind of cell could reach over 40%.",
+    },
+    why: "A small claim, checked by outsiders. That's proven.",
+  },
+  {
+    item: "robot", source: "Startup founder", claim: "My robot folds your laundry all by itself!",
+    best: "notyet", okay: "hype", key: "outside",
+    clues: {
+      who: "Only the company, in its own video.",
+      compare: "You: 10 seconds a shirt. Robot: 3 minutes.",
+      outside: "Only tidy towels in a lab. Never socks.",
+      physics: "Folding cloth is one of the hardest jobs for robots.",
+    },
+    why: "Lab towels aren't a messy laundry basket. Not yet.",
+  },
+  {
+    item: "quantum", source: "Newspaper headline", claim: "Quantum computer is a million times faster than any computer!",
+    best: "hype", okay: "notyet", key: "compare",
+    clues: {
+      who: "Published, so other scientists could check.",
+      compare: "Faster at one useless puzzle. A laptop wins at everything else.",
+      outside: "Must be colder than space. Makes lots of errors.",
+      physics: "Quantum computers follow known physics. They're very fragile.",
+    },
+    why: "Real machine, stretched headline. It only wins one puzzle.",
+  },
+  {
+    item: "fusion", source: "Government lab", claim: "We got more energy out of fusion than we put in!",
+    best: "proven", okay: "notyet", key: "compare",
+    clues: {
+      who: "Checked by other scientists and repeated.",
+      compare: "2 units of laser in, 3 out. The lasers drew 300 from the grid.",
+      outside: "No fusion power plant for decades.",
+      physics: "Fusion is how the Sun shines.",
+    },
+    why: "True as stated. Still a long way from cheap power.",
+  },
+  {
+    item: "blood", source: "Magazine cover star", claim: "One drop of blood tests for 200 diseases!",
+    best: "notyet", okay: "hype", key: "who",
+    clues: {
+      who: "Nobody. The method is a secret.",
+      compare: "Hospitals need a whole tube of blood.",
+      outside: "In pharmacies, they say. No results shared.",
+      physics: "One drop holds very little of what doctors measure.",
+    },
+    why: "A real company claimed this. It didn't work. Don't trust what nobody can check.",
+  },
+  {
+    item: "water", source: "University team", claim: "My panel pulls drinking water out of desert air!",
+    best: "proven", okay: "notyet", key: "physics",
+    clues: {
+      who: "A university. Other labs copied it.",
+      compare: "One glass a day. You need about 8.",
+      outside: "Worked in a real desert for a year.",
+      physics: "Even dry desert air holds invisible water vapour.",
+    },
+    why: "Surprising isn't impossible. Tested and repeated.",
+  },
+  {
+    item: "photo", source: "Tech company", claim: "My AI spots fake photos 100% of the time!",
+    best: "hype", okay: "notyet", key: "compare",
+    clues: {
+      who: "The company tested it themselves.",
+      compare: "On new fakes: 6 out of 10. Guessing gets 5.",
+      outside: "Fakes keep getting better.",
+      physics: "Nothing in the real world works 100% of the time.",
+    },
+    why: "\"100%\" is a warning sign. New fakes fool it.",
+  },
+  {
+    item: "quantum", source: "Online science post", claim: "Our new material carries electricity with zero loss, at room temperature!",
+    best: "hype", okay: "notyet", key: "who",
+    clues: {
+      who: "Posted before any checks. Many labs tried to copy it. None could.",
+      compare: "Known materials like this only work when super cold.",
+      outside: "Flakes wobbled over a magnet. Normal magnetism explained it.",
+      physics: "Nobody has ever found a material like this.",
+    },
+    why: "Big claims need others to repeat them. Nobody could.",
+  },
+  {
+    item: "fusion", source: "Press conference", claim: "We made fusion happen in a jar at room temperature!",
+    best: "hype", okay: "notyet", key: "who",
+    clues: {
+      who: "Told reporters first. Other labs couldn't repeat it.",
+      compare: "Normal fusion needs millions of degrees.",
+      outside: "No working machine, over 30 years later.",
+      physics: "Atoms push each other away hard. Fusing them takes huge force.",
+    },
+    why: "This happened in 1989. If nobody can repeat it, it isn't proven.",
+  },
+  {
+    item: "fusion", source: "News headline", claim: "Particles travelled faster than light!",
+    best: "hype", okay: "notyet", key: "physics",
+    clues: {
+      who: "The scientists asked others to find their mistake.",
+      compare: "Faster by 60 billionths of a second.",
+      outside: "Other experiments measured normal speeds.",
+      physics: "Einstein's rule says nothing beats light. It has passed every test.",
+    },
+    why: "The cause was a loose cable. Good scientists check their own surprises.",
+  },
+  {
+    item: "rocket", source: "Space company", claim: "Our rockets land and fly again!",
+    best: "proven", okay: "notyet", key: "outside",
+    clues: {
+      who: "Filmed live. Hundreds of landings so far.",
+      compare: "Rockets used to be thrown away after one flight.",
+      outside: "Some boosters have flown over 20 times.",
+      physics: "Landing needs fuel kept back and very precise control.",
+    },
+    why: "Seen live again and again. That's proven.",
+  },
+  {
+    item: "car", source: "Car company boss", claim: "Our cars will drive themselves anywhere. Next year!",
+    best: "hype", okay: "notyet", key: "outside",
+    clues: {
+      who: "Only the company.",
+      compare: "Robotaxis work today, but only in some mapped cities.",
+      outside: "This promise has been made almost every year since 2016.",
+      physics: "Streets are full of surprises: kids, roadworks, snow.",
+    },
+    why: "A promise repeated for years isn't evidence.",
+  },
+  {
+    item: "dna", source: "Medicine regulator", claim: "Editing genes can treat sickle cell disease!",
+    best: "proven", okay: "notyet", key: "who",
+    clues: {
+      who: "Approved by medicine regulators after careful trials.",
+      compare: "Before, the main cure needed a matching donor.",
+      outside: "Patients get it today, but it costs millions.",
+      physics: "Tools like CRISPR can cut and change DNA at exact spots.",
+    },
+    why: "Trials, checks and approval. That's proven.",
+  },
+  {
+    item: "quantum", source: "Science magazine", claim: "Graphene is 200 times stronger than steel!",
+    best: "proven", okay: "notyet", key: "compare",
+    clues: {
+      who: "Measured by many labs. Its discovery won a Nobel Prize.",
+      compare: "Stronger for its thickness. It's one atom thick.",
+      outside: "Hard to make in big, perfect sheets.",
+      physics: "Its atoms lock together in tight hexagons.",
+    },
+    why: "True, for its thickness. You can't build a bridge from it yet.",
+  },
+  {
+    item: "car", source: "Online video", claim: "My car runs on plain water!",
+    best: "hype", okay: null, key: "physics",
+    clues: {
+      who: "Only the inventor. He won't let experts test it.",
+      compare: "Cars burn fuel. Water doesn't burn.",
+      outside: "Never sold. Never tested by others.",
+      physics: "Splitting water takes more energy than burning it gives back.",
+    },
+    why: "Water is already burnt. You can't burn it again.",
+  },
+  {
+    item: "car", source: "Billionaire's plan", claim: "Ride in a tube at 1,000 km/h. Cheap, and soon!",
+    best: "hype", okay: "notyet", key: "outside",
+    clues: {
+      who: "A few test tracks were built.",
+      compare: "Fastest ride with people: about 170 km/h.",
+      outside: "No passenger line exists. Big companies shut down.",
+      physics: "Tubes would need almost no air over hundreds of kilometres.",
+    },
+    why: "A cool idea isn't a working train.",
+  },
+  {
+    item: "dna", source: "AI lab", claim: "Our AI predicted the shape of almost every known protein!",
+    best: "proven", okay: "notyet", key: "who",
+    clues: {
+      who: "Tested in a blind contest against real lab results.",
+      compare: "One protein shape used to take scientists years.",
+      outside: "Scientists everywhere use its free database.",
+      physics: "A protein's shape follows from the order of its parts.",
+    },
+    why: "Checked fairly and used every day. It won a Nobel Prize.",
+  },
+  {
+    item: "robot", source: "Building company", claim: "A giant 3D printer can print the walls of a house!",
+    best: "proven", okay: "notyet", key: "outside",
+    clues: {
+      who: "Companies around the world do it.",
+      compare: "Walls take days. People still add roofs and pipes.",
+      outside: "Families already live in printed homes.",
+      physics: "It squeezes out concrete, layer by layer.",
+    },
+    why: "Real homes with real people inside. Proven.",
+  },
+  {
+    item: "dna", source: "Food news", claim: "Chicken grown from cells is approved to eat!",
+    best: "proven", okay: "notyet", key: "who",
+    clues: {
+      who: "Food safety checkers approved it in some countries.",
+      compare: "It costs far more than farm chicken.",
+      outside: "Sold in only a few restaurants.",
+      physics: "Animal cells can grow in a tank if they're fed.",
+    },
+    why: "Approved and served. Just rare and pricey.",
+  },
+  {
+    item: "brain", source: "Medical study", claim: "A paralysed man moved a computer cursor with his thoughts!",
+    best: "proven", okay: "notyet", key: "who",
+    clues: {
+      who: "Teams have shown this since 2006. Others repeated it.",
+      compare: "Slower than a hand on a mouse, but improving.",
+      outside: "A few patients use it at home.",
+      physics: "Brain signals are electrical, so sensors can pick them up.",
+    },
+    why: "Different teams repeated it for years. Proven.",
+  },
+  {
+    item: "brain", source: "Futurist on TV", claim: "Soon a brain chip will download French into your head!",
+    best: "hype", okay: "notyet", key: "physics",
+    clues: {
+      who: "Nobody has shown anything like it.",
+      compare: "Today's chips read simple signals. They can't write memories.",
+      outside: "Only in science fiction.",
+      physics: "Scientists don't know how to write memories into a brain.",
+    },
+    why: "Reading a signal is easy next to writing knowledge.",
+  },
+  {
+    item: "mystery", source: "Sports advert", claim: "Our bracelet boosts your balance and power!",
+    best: "hype", okay: null, key: "compare",
+    clues: {
+      who: "Only the company's own demos.",
+      compare: "In blind tests, a fake bracelet worked just as well.",
+      outside: "The company later admitted it had no proof.",
+      physics: "No known way a bracelet could do this.",
+    },
+    why: "If a fake works just as well, it's hype.",
+  },
+  {
+    item: "mystery", source: "Online shop", claim: "Foot pads pull toxins out while you sleep!",
+    best: "hype", okay: null, key: "compare",
+    clues: {
+      who: "The seller says the brown colour is toxins.",
+      compare: "Pads turn brown from sweat. Plain water does the same.",
+      outside: "Lab tests found no toxins in used pads.",
+      physics: "Your liver and kidneys clean your blood. Your feet don't.",
+    },
+    why: "A brown pad with no toxins in it. Hype.",
+  },
+  {
+    item: "brain", source: "Advert", claim: "This pill unlocks the 90% of your brain you don't use!",
+    best: "hype", okay: null, key: "physics",
+    clues: {
+      who: "No real study at all.",
+      compare: "Nobody tested it against a sugar pill.",
+      outside: "No proof it does anything.",
+      physics: "Brain scans show we use all of our brain.",
+    },
+    why: "The 10% brain idea is a myth.",
+  },
+  {
+    item: "water", source: "Charity launch", claim: "Our machine will clean half the ocean garbage patch in 5 years!",
+    best: "hype", okay: "notyet", key: "outside",
+    clues: {
+      who: "The team's own plan.",
+      compare: "The patch is more than twice the size of France.",
+      outside: "The first machine broke at sea. Progress is far slower.",
+      physics: "The ocean is huge, rough and full of storms.",
+    },
+    why: "Big deadlines need real sea tests first.",
+  },
+  {
+    item: "phone", source: "App store ad", claim: "Our app doubles your phone's battery life!",
+    best: "hype", okay: null, key: "compare",
+    clues: {
+      who: "Only the app's own advert.",
+      compare: "Tests found little or no difference.",
+      outside: "Phones already save power by themselves.",
+      physics: "An app can stop other apps. It can't add energy.",
+    },
+    why: "No real difference in tests. Hype.",
+  },
+  {
+    item: "rocket", source: "Space agency", claim: "Our telescope sees galaxies from over 13 billion years ago!",
+    best: "proven", okay: "notyet", key: "physics",
+    clues: {
+      who: "Agencies from 3 continents. Data is shared openly.",
+      compare: "It sees far fainter light than older telescopes.",
+      outside: "It works in space, 1.5 million km away.",
+      physics: "Light takes time to travel. Far away means long ago.",
+    },
+    why: "Looking far is looking back in time. Proven.",
+  },
+  {
+    item: "water", source: "Space news", claim: "There's frozen water on the Moon!",
+    best: "proven", okay: "notyet", key: "who",
+    clues: {
+      who: "Found by several missions from different countries.",
+      compare: "The Moon is still drier than any desert on Earth.",
+      outside: "It hides in dark craters that never see sunlight.",
+      physics: "Those craters are colder than any freezer.",
+    },
+    why: "Different missions found it. Proven.",
+  },
+  {
+    item: "solar", source: "Crowdfunding video", claim: "Solar panel roads will power whole cities!",
+    best: "hype", okay: "notyet", key: "compare",
+    clues: {
+      who: "A few test roads were built.",
+      compare: "Flat, dirty road panels make far less power than roof panels.",
+      outside: "One test road made about half the power expected and wore out.",
+      physics: "Panels work. Cars, dirt and shade get in the way.",
+    },
+    why: "Great in a video. Weak under real tyres.",
+  },
+  {
+    item: "rocket", source: "Space agency", claim: "We crashed a spacecraft into an asteroid and changed its path!",
+    best: "proven", okay: "notyet", key: "who",
+    clues: {
+      who: "Telescopes around the world measured it.",
+      compare: "Its orbit got 32 minutes shorter. The goal was 73 seconds.",
+      outside: "It happened in real space, 11 million km away.",
+      physics: "A push changes how things move, even in space.",
+    },
+    why: "Measured by many teams. Proven.",
+  },
+  {
+    item: "battery", source: "Battery startup", claim: "Our nuclear battery will power your phone for 50 years!",
+    best: "hype", okay: "notyet", key: "compare",
+    clues: {
+      who: "Only the company so far.",
+      compare: "It makes a tiny trickle. A phone needs thousands of times more.",
+      outside: "It isn't in any phone.",
+      physics: "Nuclear batteries are real. They make very little power.",
+    },
+    why: "A real battery with a stretched promise.",
+  },
+  {
+    item: "dna", source: "University lab", claim: "Scientists found bacteria that eat plastic bottles!",
+    best: "proven", okay: "notyet", key: "compare",
+    clues: {
+      who: "Published and studied by labs worldwide.",
+      compare: "Very slow. Weeks to eat a thin film.",
+      outside: "Factories are testing faster versions.",
+      physics: "Living things can evolve to eat new food.",
+    },
+    why: "True, but too slow to clean the planet. Yet.",
+  },
+  {
+    item: "outside", source: "Farm startup", claim: "Our indoor farm grows lettuce with 95% less water!",
+    best: "proven", okay: "notyet", key: "compare",
+    clues: {
+      who: "Measured by farms and university studies.",
+      compare: "Less water, but lots of electricity for the lights.",
+      outside: "Real farms sell to real shops.",
+      physics: "The water is reused in a loop.",
+    },
+    why: "True about water. Ask what it costs somewhere else.",
+  },
+  {
+    item: "battery", source: "Airline promo", claim: "Battery planes will soon fly 300 people across the ocean!",
+    best: "hype", okay: "notyet", key: "compare",
+    clues: {
+      who: "Only small test planes have flown.",
+      compare: "Jet fuel holds about 50 times more energy per kilo than batteries.",
+      outside: "Small electric planes fly short trips today.",
+      physics: "Batteries are heavy for the energy they hold.",
+    },
+    why: "Big promise, heavy batteries. Hype for now.",
+  },
+  {
+    item: "phone", source: "Glasses shop", claim: "Blue-light glasses protect your eyes from screens!",
+    best: "hype", okay: "notyet", key: "compare",
+    clues: {
+      who: "Mostly the companies that sell them.",
+      compare: "Big reviews of studies found no clear benefit.",
+      outside: "Screens give off less blue light than daylight.",
+      physics: "Blue light is real. Screens give off very little.",
+    },
+    why: "Sounds sciencey. The studies don't back it up.",
+  },
+  {
+    item: "fusion", source: "Fusion startup", claim: "Our fusion plant will power homes by 2030!",
+    best: "notyet", okay: "hype", key: "outside",
+    clues: {
+      who: "The company and its investors.",
+      compare: "No fusion machine has made more power than the whole plant uses.",
+      outside: "Not one fusion power plant runs today.",
+      physics: "Fusion powers the Sun. Copying it on Earth is very hard.",
+    },
+    why: "Possible, but nobody has done it yet.",
+  },
+  {
+    item: "battery", source: "Car maker", claim: "Our new battery charges a car in 10 minutes!",
+    best: "notyet", okay: "hype", key: "outside",
+    clues: {
+      who: "The company and its partners tested lab cells.",
+      compare: "Today's fastest chargers take about 20-30 minutes.",
+      outside: "Only test cars so far.",
+      physics: "Fast charging makes heat. That wears batteries out.",
+    },
+    why: "Works in the lab. Not on the road yet.",
+  },
+  {
+    item: "dna", source: "Research team", claim: "Gene-edited mosquitoes could wipe out malaria!",
+    best: "notyet", okay: "hype", key: "outside",
+    clues: {
+      who: "Published lab studies, repeated in big cages.",
+      compare: "In cages, the mosquito group collapsed in about a year.",
+      outside: "Not released into the wild yet.",
+      physics: "Some genes can spread through a whole population.",
+    },
+    why: "Works in cages. The real world is much bigger.",
+  },
+  {
+    item: "rocket", source: "Space agency plan", claim: "People will live on the Moon by 2030!",
+    best: "notyet", okay: "hype", key: "outside",
+    clues: {
+      who: "Space agencies are planning it.",
+      compare: "Nobody has walked on the Moon since 1972.",
+      outside: "Rockets and moon homes are still being tested.",
+      physics: "Astronauts once stayed on the Moon for 3 days.",
+    },
+    why: "Possible, but still being built and tested.",
+  },
+  {
+    item: "phone", source: "AI app advert", claim: "Our AI writes perfect essays with zero mistakes!",
+    best: "hype", okay: null, key: "compare",
+    clues: {
+      who: "Only the company.",
+      compare: "Checked essays had made-up facts and fake quotes.",
+      outside: "Teachers often spot the errors.",
+      physics: "AI can help a lot. Nothing is perfect.",
+    },
+    why: "AI can sound sure and still be wrong.",
+  },
+  {
+    item: "photo", source: "Hospital trial", claim: "AI helps doctors spot breast cancer on scans!",
+    best: "proven", okay: "notyet", key: "who",
+    clues: {
+      who: "Big hospital trials, checked by doctors.",
+      compare: "Found more cancers, with less work for doctors.",
+      outside: "Used in some hospitals. Doctors still check.",
+      physics: "AI is good at spotting patterns in pictures.",
+    },
+    why: "Tested in real hospitals with doctors. Proven.",
+  },
+];
+
+const GADGETS = ["battery", "solar", "robot", "quantum", "fusion", "blood", "water", "photo", "rocket", "dna", "car", "phone", "brain"];
+
+const PROMISES = [
+  { text: "It never runs out!", size: "impossible" },
+  { text: "It works 100% of the time!", size: "impossible" },
+  { text: "It's 10 times better than anything!", size: "big" },
+  { text: "It's a bit better than the old one.", size: "small" },
+];
+
+const SECRETS = {
+  who: { good: "Outside scientists checked it.", weak: "Only I tested it." },
+  compare: { good: "Tested against the best there is.", weak: "Compared to something really old." },
+  outside: { good: "It works in real homes.", weak: "It only works in my lab." },
+  physics: { good: "Science allows it.", weak: "It breaks the laws of physics." },
+};
+
+const ROUND_SIZE = 8;
+const DECK_MIX = { proven: 3, hype: 3, notyet: 2 };
+const SCANS = 2;
+const XP = { best: 10, okay: 5, miss: 0, key: 5 };
+const MAX_XP = ROUND_SIZE * (XP.best + XP.key);
+const RANKS = [
+  { min: 0.75, name: "Hype hunter" },
+  { min: 0.45, name: "Sharp eye" },
+  { min: 0, name: "Rookie detector" },
+];
+const HEADLINES = { best: "Spot on!", okay: "Close!", miss: "Fooled!" };
+const SITE = "https://deeptech-decoded.com/?utm_source=hype-detector&utm_medium=game&utm_campaign=kids-learning-collection";
+
+function shuffle(items) {
+  const out = [...items];
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
+}
+
+const dealDeck = () =>
+  shuffle(Object.entries(DECK_MIX).flatMap(([verdict, count]) =>
+    shuffle(CASES.filter((c) => c.best === verdict)).slice(0, count)
+  ));
+
+const verdictName = (id) => VERDICTS.find((v) => v.id === id).name;
+const toolById = (id) => TOOLS.find((t) => t.id === id);
+
+function judgeCase(c, verdict, asked) {
+  const tier = verdict === c.best ? "best" : verdict === c.okay ? "okay" : "miss";
+  const foundKey = asked.includes(c.key);
+  return { tier, foundKey, earned: XP[tier] + (foundKey ? XP.key : 0) };
+}
+
+function duelAnswer(duel) {
+  const { size } = PROMISES[duel.promise];
+  const allGood = TOOLS.every((t) => duel.good[t.id]);
+  if (size === "impossible") return { id: "hype", why: "Promises like that are always hype." };
+  if (!duel.good.physics) return { id: "hype", why: "It breaks the laws of physics." };
+  if (allGood) return { id: "proven", why: "Strong evidence everywhere." };
+  if (size === "big") return { id: "hype", why: "Huge promise, weak evidence." };
+  return { id: "notyet", why: "A fair promise, but some evidence is weak." };
+}
+
+function duelCase(duel) {
+  const clues = Object.fromEntries(TOOLS.map((t) => [t.id, SECRETS[t.id][duel.good[t.id] ? "good" : "weak"]]));
+  return { item: GADGETS[duel.item], source: "Inventor: you", claim: PROMISES[duel.promise].text, clues };
+}
+
+const newDuel = () => ({
+  item: 0,
+  promise: 2,
+  good: { who: false, compare: true, outside: false, physics: true },
+});
+
+const SONG = {
+  tempo: 104,
+  volume: 0.05,
+  cutoff: 1800,
+  arp: [0, 2, 1, 2, 0, 2, 1, 2],
+  bars: [
+    { bass: 48, chord: [60, 64, 67] },
+    { bass: 45, chord: [57, 60, 64] },
+    { bass: 41, chord: [53, 57, 60] },
+    { bass: 43, chord: [55, 59, 62] },
+  ],
+};
+
+const sound = (() => {
+  let context = null;
+  let music = null;
+  let muted = false;
+
+  const hz = (midi) => 440 * 2 ** ((midi - 69) / 12);
+
+  function ready() {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return null;
+    if (navigator.audioSession) navigator.audioSession.type = "playback";
+    context ??= new AudioCtx();
+    if (context.state !== "running") context.resume();
+    return context;
+  }
+
+  function tone(frequency, at, length, wave, volume, out) {
+    const osc = context.createOscillator();
+    const gain = context.createGain();
+    osc.type = wave;
+    osc.frequency.value = frequency;
+    gain.gain.setValueAtTime(volume, at);
+    gain.gain.exponentialRampToValueAtTime(0.0001, at + length);
+    osc.connect(gain).connect(out);
+    osc.start(at);
+    osc.stop(at + length);
+  }
+
+  function play(notes, step = 0.08, wave = "square", volume = 0.15) {
+    if (muted || !ready()) return;
+    const start = context.currentTime + 0.01;
+    notes.forEach((frequency, i) => tone(frequency, start + i * step, step, wave, volume, context.destination));
+  }
+
+  function createMusic() {
+    const filter = context.createBiquadFilter();
+    filter.type = "lowpass";
+    filter.frequency.value = SONG.cutoff;
+    const bus = context.createGain();
+    bus.gain.value = SONG.volume;
+    filter.connect(bus).connect(context.destination);
+
+    const eighth = 60 / SONG.tempo / 2;
+    const beatsPerBar = SONG.arp.length;
+    let step = 0;
+    let nextAt = 0;
+    let timer = null;
+
+    function schedule() {
+      while (nextAt < context.currentTime + 0.2) {
+        const bar = SONG.bars[Math.floor(step / beatsPerBar) % SONG.bars.length];
+        const beat = step % beatsPerBar;
+        tone(hz(bar.chord[SONG.arp[beat]]), nextAt, eighth * 0.9, "square", 0.35, filter);
+        if (beat % 2 === 0) tone(hz(bar.bass), nextAt, eighth * 1.8, "triangle", 0.9, filter);
+        nextAt += eighth;
+        step += 1;
+      }
+    }
+
+    return {
+      start() {
+        if (timer) return;
+        nextAt = context.currentTime + 0.05;
+        schedule();
+        timer = setInterval(schedule, 50);
+      },
+      stop() {
+        clearInterval(timer);
+        timer = null;
+      },
+    };
+  }
+
+  function startMusic() {
+    if (muted || document.hidden || !ready()) return;
+    music ??= createMusic();
+    music.start();
+  }
+
+  const stopMusic = () => music?.stop();
+
+  document.addEventListener("visibilitychange", () => (document.hidden ? stopMusic() : music && startMusic()));
+
+  return {
+    get muted() { return muted; },
+    toggle() {
+      muted = !muted;
+      muted ? stopMusic() : startMusic();
+    },
+    startMusic,
+    click: () => play([440], 0.04),
+    scan: () => play([660, 990], 0.06),
+    stamp: () => play([120, 70], 0.09, "square", 0.22),
+    best: () => play([523, 659, 784, 1047], 0.09),
+    okay: () => play([523, 659], 0.1),
+    miss: () => play([220, 150], 0.16, "sawtooth", 0.12),
+  };
+})();
+
+const sprites = (() => {
+  const cache = new Map();
+
+  function rasterize(def, palette) {
+    const rows = def.mirror ? def.rows.map((r) => r + [...r].reverse().join("")) : def.rows;
+    const width = Math.max(...rows.map((r) => r.length));
+    const height = rows.length;
+    const filled = (x, y) => y >= 0 && y < height && x >= 0 && (rows[y][x] ?? ".") !== ".";
+    const canvas = document.createElement("canvas");
+    canvas.width = width + 2;
+    canvas.height = height + 2;
+    const ctx = canvas.getContext("2d");
+    for (let y = -1; y <= height; y++) {
+      for (let x = -1; x <= width; x++) {
+        if (filled(x, y)) {
+          ctx.fillStyle = palette[rows[y][x]] ?? palette.k;
+        } else if (filled(x - 1, y) || filled(x + 1, y) || filled(x, y - 1) || filled(x, y + 1)) {
+          ctx.fillStyle = palette.k;
+        } else {
+          continue;
+        }
+        ctx.fillRect(x + 1, y + 1, 1, 1);
+      }
+    }
+    return canvas;
+  }
+
+  function source(name, look) {
+    const key = `${name}:${look}`;
+    if (!cache.has(key)) cache.set(key, rasterize(SPRITES[name], { ...PALETTE, ...LOOKS[look] }));
+    return cache.get(key);
+  }
+
+  function element(name, scale, look) {
+    const src = source(name, look);
+    const canvas = document.createElement("canvas");
+    canvas.width = src.width;
+    canvas.height = src.height;
+    canvas.getContext("2d").drawImage(src, 0, 0);
+    canvas.className = "px";
+    canvas.style.width = `${src.width * scale}px`;
+    canvas.setAttribute("aria-hidden", "true");
+    return canvas;
+  }
+
+  function hydrate(root) {
+    root.querySelectorAll("[data-sprite]").forEach((slot) => {
+      const { sprite, scale, look } = slot.dataset;
+      slot.replaceWith(element(sprite, Number(scale), look === undefined ? undefined : Number(look)));
+    });
+  }
+
+  return { hydrate };
+})();
+
+const sprite = (name, scale, look) =>
+  `<span data-sprite="${name}" data-scale="${scale}"${look === undefined ? "" : ` data-look="${look}"`}></span>`;
+
+const button = (label, action, { arg, className = "btn edge press", attrs = "" } = {}) =>
+  `<button type="button" class="${className}" data-action="${action}"${arg === undefined ? "" : ` data-arg="${arg}"`} ${attrs}>${label}</button>`;
+
+const tag = (verdict, extra = "") => `<span class="tag tag--${verdict} ${extra}">${verdictName(verdict)}</span>`;
+
+const label = (left, right = "") => `<div class="label"><span>${left}</span>${right}</div>`;
+
+const byline = () =>
+  `<p class="byline">By <a href="${SITE}" target="_blank" rel="noopener">Deeptech Decoded</a></p>`;
+
+const soundToggle = () =>
+  button(sound.muted ? "Sound off" : "Sound on", "mute", {
+    className: "hud-sound",
+    attrs: `aria-label="${sound.muted ? "Turn sound on" : "Turn sound off"}"`,
+  });
+
+function hud(state) {
+  if (state.mode === "duel") {
+    return `<div class="hud"><span>Detective round</span>${soundToggle()}</div>`;
+  }
+  const steps = state.deck.map((_, i) =>
+    `<span class="${i < state.round ? "is-done" : i === state.round ? "is-now" : ""}"></span>`
+  ).join("");
+  return `
+    <div class="hud">
+      <span>Case ${state.round + 1}/${ROUND_SIZE}</span>
+      <span class="hud-stat">${sprite("star", 1.5)} ${state.stars}</span>
+      <span class="hud-stat">${state.xp} XP</span>
+      ${soundToggle()}
+    </div>
+    <div class="progress" aria-hidden="true">${steps}</div>`;
+}
+
+const MOODS = {
+  best: { inventor: "sad", detective: "happy" },
+  okay: { inventor: "idle", detective: "happy" },
+  miss: { inventor: "happy", detective: "sad" },
+};
+
+const hero = (who, mood = "idle", scale = 4) => sprite(`${who.gender}-${mood}`, scale, who.look);
+
+function inventorFor(round, player) {
+  const look = (round * 3 + 2) % LOOKS.length;
+  return { gender: GENDERS[round % GENDERS.length], look: look === player.look ? (look + 1) % LOOKS.length : look };
+}
+
+const friendOf = (player) => ({
+  gender: GENDERS.find((g) => g !== player.gender),
+  look: (player.look + LOOKS.length / 2) % LOOKS.length,
+});
+
+const castOf = (state) =>
+  state.mode === "duel"
+    ? { inventor: state.player, detective: friendOf(state.player) }
+    : { inventor: inventorFor(state.round, state.player), detective: state.player };
+
+function stage(c, cast, { stamp, tier } = {}) {
+  const moods = MOODS[tier] ?? {};
+  return `
+    <div class="stage box" id="stage">
+      <p class="bubble">"${c.claim}"<span class="bubble-source">${c.source}</span></p>
+      <div class="scene">
+        <div class="hero">${hero(cast.inventor, moods.inventor)}</div>
+        <div class="pedestal">
+          <div class="pedestal-item">${sprite(c.item, 4)}</div>
+          <div class="pedestal-base"></div>
+          ${stamp ? tag(stamp, "stamp") : ""}
+        </div>
+        <div class="hero hero--late">${hero(cast.detective, moods.detective)}</div>
+      </div>
+    </div>`;
+}
+
+function heroPicker(player) {
+  const cards = GENDERS.map((g) => {
+    const on = player.gender === g;
+    return button(`${hero({ gender: g, look: player.look }, on ? "happy" : "idle", 5)}<span>${HEROES[g].label}</span>`, "gender", {
+      arg: g,
+      className: `tile hero-card edge press ${on ? "is-on" : ""}`,
+      attrs: `aria-pressed="${on}"`,
+    });
+  }).join("");
+  const step = (delta, text, name) =>
+    button(text, "look", { arg: delta, className: "tile edge press", attrs: `aria-label="${name}"` });
+  return `
+    <div class="hero-cards">${cards}</div>
+    <div class="looks">
+      ${step(-1, "&lt;", "Previous colours")}
+      <span>Colours ${player.look + 1}/${LOOKS.length}</span>
+      ${step(1, "&gt;", "Next colours")}
+    </div>`;
+}
+
+const clue = (c, toolId, highlight = false) =>
+  `<div class="clue box ${highlight ? "is-key" : ""}">${sprite(toolId, 3)}<span>${c.clues[toolId]}</span></div>`;
+
+const currentCase = (state) => (state.mode === "duel" ? duelCase(state.duel) : state.deck[state.round]);
+
+const views = {
+  intro: () => `
+    <h1 class="title">Hype detector</h1>
+    <p class="tagline">Inventors are coming. Some are geniuses. Some are bluffing.</p>
+    <div class="row showcase">
+      <div class="hero">${hero({ gender: "boy", look: 0 }, "happy", 5)}</div>
+      <div class="pedestal-item">${sprite("mystery", 5)}</div>
+      <div class="hero hero--late">${hero({ gender: "girl", look: 1 }, "happy", 5)}</div>
+    </div>
+    <div class="list box">
+      <div class="list-item"><span class="list-num">1</span>${sprite("who", 3)}<span>Scan ${SCANS} clues</span></div>
+      <div class="list-item"><span class="list-num">2</span>${tag("proven", "tag--sm")}<span>Stamp it</span></div>
+      <div class="list-item"><span class="list-num">3</span>${sprite("star", 3)}<span>Earn XP and stars</span></div>
+    </div>
+    <p class="meta">${CASES.length} cases. ${ROUND_SIZE} per game. About 10 minutes.</p>
+    ${button("Start", "start")}
+    ${byline()}`,
+
+  pick: (state) => `
+    <h1 class="title title--sm">Pick your detective</h1>
+    <p class="tagline">Who's cracking the cases today?</p>
+    <div class="section">${heroPicker(state.player)}</div>
+    <div class="section">${button("Let's go!", "begin")}</div>`,
+
+  case: (state) => {
+    const c = currentCase(state);
+    const left = SCANS - state.asked.length;
+    const tools = TOOLS.map((t) => {
+      const used = state.asked.includes(t.id);
+      return button(`${sprite(t.id, 3)}<span>${t.short}</span>`, "scan", {
+        arg: t.id,
+        className: `tile edge press ${used ? "is-on" : ""}`,
+        attrs: `aria-label="${t.name}" ${used || left === 0 ? "disabled" : ""}`,
+      });
+    }).join("");
+    const pips = Array.from({ length: SCANS }, (_, i) => `<i class="${i < state.asked.length ? "is-used" : ""}"></i>`).join("");
+    const verdicts = VERDICTS.map((v) =>
+      button(v.name, "stamp", {
+        arg: v.id,
+        className: `verdict tag--${v.id} press`,
+        attrs: state.asked.length ? "" : "disabled",
+      })
+    ).join("");
+    return `
+      ${hud(state)}
+      ${stage(c, castOf(state))}
+      <div class="section">
+        ${label("Scan for clues", `<span class="scan-pips" aria-label="${left} scans left">${pips}</span>`)}
+        <div class="tools">${tools}</div>
+        <div class="clues">${state.asked.map((id) => clue(c, id)).join("")}</div>
+      </div>
+      <div class="section">
+        ${label(state.asked.length ? "Stamp it" : "Scan a clue first")}
+        <div class="verdicts">${verdicts}</div>
+      </div>`;
+  },
+
+  result: (state) => (state.mode === "duel" ? views.duelResult(state) : views.caseResult(state)),
+
+  caseResult: (state) => {
+    const c = state.deck[state.round];
+    const { tier, foundKey, earned } = state.outcome;
+    const last = state.round === ROUND_SIZE - 1;
+    const head = tier === "best" ? HEADLINES.best : `${HEADLINES[tier]}<br>Best stamp: ${verdictName(c.best)}`;
+    return `
+      ${hud(state)}
+      ${stage(c, castOf(state), { stamp: state.verdict, tier })}
+      <div class="result box section">
+        <p class="result-score is-${tier}">+${earned} XP ${foundKey ? sprite("star", 3) : ""}</p>
+        <p class="result-head">${head}</p>
+        <p class="result-why">${c.why}</p>
+      </div>
+      <div class="section">
+        ${label(foundKey ? "Key clue found" : "Key clue missed", `<span>${toolById(c.key).short}</span>`)}
+        ${clue(c, c.key, true)}
+      </div>
+      <div class="section">${button(last ? "See results" : "Next inventor", "next")}</div>`;
+  },
+
+  duelResult: (state) => {
+    const c = duelCase(state.duel);
+    const answer = duelAnswer(state.duel);
+    const { tier } = state.outcome;
+    return `
+      ${hud(state)}
+      ${stage(c, castOf(state), { stamp: state.verdict, tier })}
+      <div class="result box section">
+        <p class="result-score result-score--sm is-${tier}">${tier === "best" ? "Detective wins!" : "Inventor wins!"}</p>
+        <p class="result-head">Secret answer: ${verdictName(answer.id)}</p>
+        <p class="result-why">${answer.why}</p>
+      </div>
+      <div class="section">
+        ${label("All the secret clues")}
+        <div class="clues">${TOOLS.map((t) => clue(c, t.id, !state.duel.good[t.id])).join("")}</div>
+      </div>
+      <div class="section">
+        ${button("Swap and play again", "swap")}
+        ${button("Back to start", "restart", { className: "btn btn--ghost edge press" })}
+      </div>`;
+  },
+
+  end: (state) => {
+    const rank = RANKS.find((r) => state.xp / MAX_XP >= r.min).name;
+    const kit = TOOLS.map((t) => `<div class="list-item">${sprite(t.id, 3)}<span>${t.name}</span></div>`).join("");
+    return `
+      <p class="label label--center">Case files closed</p>
+      <p class="total">${state.xp} XP</p>
+      <div class="row row--mid stars">${sprite("star", 3)}<span>${state.stars}/${ROUND_SIZE}</span></div>
+      <div class="row showcase">${hero(state.player, state.xp / MAX_XP >= RANKS[1].min ? "happy" : "idle", 5)}</div>
+      <p class="rank">${rank}</p>
+      <div class="section">
+        ${label("Your detector kit. Use it on any claim.")}
+        <div class="list box">${kit}</div>
+      </div>
+      <div class="section">
+        <p class="unlock">New level unlocked</p>
+        ${button("Your turn: be the inventor", "duel")}
+        ${button("Play again", "restart", { className: "btn btn--ghost edge press" })}
+      </div>
+      ${byline()}`;
+  },
+
+  builder: (state) => {
+    const { duel } = state;
+    const answer = duelAnswer(duel);
+    const choice = (on, { modifier = "", attrs = "" } = {}) => ({
+      className: `tile edge press ${on ? "is-on" : ""} ${modifier}`,
+      attrs: `aria-pressed="${on}" ${attrs}`,
+    });
+    const gadgets = GADGETS.map((g, i) =>
+      button(sprite(g, 3), "gadget", { arg: i, ...choice(duel.item === i, { attrs: `aria-label="Gadget ${i + 1}"` }) })
+    ).join("");
+    const promises = PROMISES.map((p, i) => button(p.text, "promise", { arg: i, ...choice(duel.promise === i) })).join("");
+    const secrets = TOOLS.map((t) => {
+      const good = duel.good[t.id];
+      return `
+        <div class="secret">
+          ${sprite(t.id, 3)}
+          ${button(SECRETS[t.id].good, "secretGood", { arg: t.id, ...choice(good) })}
+          ${button(SECRETS[t.id].weak, "secretWeak", { arg: t.id, ...choice(!good, { modifier: "is-weak" }) })}
+        </div>`;
+    }).join("");
+    return `
+      <h1 class="title title--sm">Your turn</h1>
+      <p class="tagline">Build a claim. Can you fool a detective?</p>
+      <div class="section">${stage(duelCase(duel), castOf(state))}</div>
+      <div class="section">${label("You, the inventor")}${heroPicker(state.player)}</div>
+      <div class="section">${label("Gadget")}<div class="gadgets">${gadgets}</div></div>
+      <div class="section">${label("Promise")}<div class="promises">${promises}</div></div>
+      <div class="section">${label("Secret clues")}<div class="secrets">${secrets}</div></div>
+      <div class="section"><div class="answer box"><span>Secret answer</span>${tag(answer.id)}</div></div>
+      <div class="section">${button("Hand it over", "handover")}</div>`;
+  },
+
+  handover: (state) => `
+    <div class="center">
+      <h1 class="title title--sm">Pass it to your detective</h1>
+      <p class="tagline">No peeking at the secret clues!</p>
+      <div class="row showcase">
+        <div class="hero">${hero(friendOf(state.player), "happy", 6)}</div>
+      </div>
+      ${button("I'm the detective", "detective")}
+    </div>`,
+};
+
+const initialState = () => ({
+  screen: "intro",
+  mode: "campaign",
+  round: 0,
+  deck: [],
+  xp: 0,
+  stars: 0,
+  asked: [],
+  verdict: null,
+  outcome: null,
+  duel: null,
+  player: { gender: "girl", look: 1 },
+});
+
+const app = document.getElementById("app");
+let state = initialState();
+
+function show(screen, { scroll = true } = {}) {
+  state.screen = screen;
+  app.innerHTML = views[screen](state);
+  sprites.hydrate(app);
+  if (scroll) window.scrollTo(0, 0);
+}
+
+function clearRound() {
+  state.asked = [];
+  state.verdict = null;
+  state.outcome = null;
+}
+
+function startDuel() {
+  state.mode = "duel";
+  state.duel = newDuel();
+  clearRound();
+  show("builder");
+}
+
+const editDuel = (change) => {
+  change(state.duel);
+  show("builder", { scroll: false });
+};
+
+const actions = {
+  start: () => show("pick"),
+  begin: () => {
+    state.deck = dealDeck();
+    show("case");
+  },
+  gender: ({ arg }) => {
+    state.player.gender = arg;
+    show(state.screen, { scroll: false });
+  },
+  look: ({ arg }) => {
+    state.player.look = (state.player.look + Number(arg) + LOOKS.length) % LOOKS.length;
+    show(state.screen, { scroll: false });
+  },
+  scan: ({ arg }) => {
+    if (state.asked.length >= SCANS) return;
+    state.asked.push(arg);
+    sound.scan();
+    show("case", { scroll: false });
+  },
+  stamp: ({ arg }) => {
+    state.verdict = arg;
+    if (state.mode === "duel") {
+      state.outcome = { tier: arg === duelAnswer(state.duel).id ? "best" : "miss" };
+    } else {
+      state.outcome = judgeCase(state.deck[state.round], arg, state.asked);
+      state.xp += state.outcome.earned;
+      state.stars += state.outcome.foundKey ? 1 : 0;
+    }
+    show("result");
+    const { tier } = state.outcome;
+    sound.stamp();
+    setTimeout(sound[tier], 220);
+    if (tier === "miss") document.getElementById("stage").classList.add("is-shaking");
+  },
+  next: () => {
+    state.round += 1;
+    clearRound();
+    const finished = state.round === ROUND_SIZE;
+    show(finished ? "end" : "case");
+    (finished ? sound.best : sound.click)();
+  },
+  restart: () => {
+    state = { ...initialState(), player: state.player };
+    show("intro");
+  },
+  duel: () => startDuel(),
+  swap: () => {
+    state.player = friendOf(state.player);
+    startDuel();
+  },
+  gadget: ({ arg }) => editDuel((d) => { d.item = Number(arg); }),
+  promise: ({ arg }) => editDuel((d) => { d.promise = Number(arg); }),
+  secretGood: ({ arg }) => editDuel((d) => { d.good[arg] = true; }),
+  secretWeak: ({ arg }) => editDuel((d) => { d.good[arg] = false; }),
+  handover: () => show("handover"),
+  detective: () => show("case"),
+  mute: (_, el) => {
+    sound.toggle();
+    el.textContent = sound.muted ? "Sound off" : "Sound on";
+    el.setAttribute("aria-label", sound.muted ? "Turn sound on" : "Turn sound off");
+  },
+};
+
+const SELF_VOICED = new Set(["scan", "stamp", "next", "mute"]);
+
+app.addEventListener("click", (event) => {
+  const el = event.target.closest("button[data-action]");
+  if (!el || el.disabled) return;
+  const { action } = el.dataset;
+  if (!SELF_VOICED.has(action)) sound.click();
+  actions[action](el.dataset, el);
+  sound.startMusic();
+});
+
+show("intro");
+</script>
+</body>
+</html>

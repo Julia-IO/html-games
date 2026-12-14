@@ -10,6 +10,7 @@ Site: https://julia-io.github.io/html-games/
 |---|---|---|---|
 | Can you trust the robot? | https://julia-io.github.io/html-games/can-you-trust-the-robot/ | Yevheniya ([@motherusingai](https://substack.com/@motherusingai), [Mother Using AI](https://motherusingai.substack.com)) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | Story Mountain | https://julia-io.github.io/html-games/story-mountain/ | [@crankthatnat](https://substack.com/@crankthatnat) | Not stated |
+| Hype detector | https://julia-io.github.io/html-games/hype-detector/ | Deeptech Decoded ([@deeptechdecoded](https://substack.com/@deeptechdecoded), [deeptech-decoded.com](https://deeptech-decoded.com)) | Not stated |
 
 ## Adding a game
 
