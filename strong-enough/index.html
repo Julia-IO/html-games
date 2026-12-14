@@ -1,0 +1,1577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffce00">
+  <meta name="description" content="A short game for ages 9–12. Pip sounds sure. You decide if the answer is strong enough to publish.">
+  <meta name="apple-mobile-web-app-title" content="Strong Enough">
+  <title>Strong Enough</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%230061EF'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!--
+    Strong Enough
+    A one-file game for ages 9–12. Made by John.
+    Open in a browser, or host this file as a static page.
+
+    Adult note on the answers, so a parent can back the game up:
+    1. Flightless birds include penguins. Swimming is not flight.
+    2. Shivering is rapid muscle work that generates heat. The cold comes first.
+    3. 12 km ÷ 4 km/h = 3 hours, not 12 minutes.
+    4. The plant case is about a bad test. It does not claim that sound never affects plants.
+    5. Fluid needs vary. Food and other drinks contribute. Missing one glass does not shrink a brain.
+    6. Metal conducts heat into skin faster than water, so a spoon can feel hotter
+       at a similar temperature. A handle outside the soup can stay cooler.
+  -->
+  <style>
+:root {
+      --ink: #2d2c2b;
+      --muted: #4b4c4d;
+      --paper: #ffffff;
+      --yellow: #ffce00;
+      --line: rgba(45, 44, 43, 0.12);
+      --blue: #0061ef;
+      --blue-deep: #004fc4;
+      --blue-soft: #e7f0ff;
+      --shadow: 0 14px 34px rgba(45, 44, 43, 0.1);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: auto; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background: var(--yellow);
+      font-family: Outfit, "Avenir Next", "Segoe UI", sans-serif;
+      font-size: 1.05rem;
+      line-height: 1.5;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection { background: #b9d4ff; color: var(--ink); }
+
+    button {
+      font: inherit;
+      color: inherit;
+      touch-action: manipulation;
+    }
+
+    button:focus { outline: none; }
+
+    button:focus-visible,
+    [tabindex="-1"]:focus-visible {
+      outline: 3px solid var(--blue);
+      outline-offset: 3px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .wrap {
+      width: min(42rem, calc(100% - 2.4rem));
+      margin: 0 auto;
+      padding: 1.4rem 0 3rem;
+    }
+
+    .wide {
+      width: min(68rem, calc(100% - 2.4rem));
+      margin: 0 auto;
+    }
+
+    .cover { position: relative; }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      width: 100%;
+      margin: 0;
+      padding: 1rem max(1.2rem, calc((100% - 68rem) / 2));
+      background: white;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      margin: 0;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      font-size: 1.15rem;
+    }
+
+    .logo-mark {
+      width: 1.35rem;
+      height: 1.35rem;
+      border-radius: 50%;
+      background: var(--blue);
+      flex: none;
+    }
+
+    .age {
+      border-radius: 999px;
+      background: var(--yellow);
+      color: var(--ink);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.4rem 0.8rem;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 1.5rem;
+      align-items: center;
+      padding: 3.4rem 0 0.4rem;
+    }
+
+    .cover-title {
+      margin: 0;
+      max-width: 11em;
+      text-align: left;
+      font-size: clamp(2.7rem, 6.2vw, 4.5rem);
+      font-weight: 800;
+      letter-spacing: -0.045em;
+      line-height: 0.96;
+      color: var(--ink);
+    }
+
+    .hero .dek {
+      margin-top: 1rem;
+      max-width: 28rem;
+      font-size: 1.2rem;
+      font-weight: 500;
+    }
+
+    .hero-art {
+      justify-self: end;
+      width: min(320px, 100%);
+    }
+
+    .hero-art svg { width: 100%; height: auto; display: block; }
+
+    .cloud {
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .cloud.a { width: 220px; height: 110px; left: -50px; top: 420px; }
+    .cloud.b { width: 280px; height: 130px; right: -70px; top: 360px; }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.35rem;
+      margin: 1.6rem auto 0;
+    }
+
+    .tile { margin: 0; text-align: center; }
+
+    .tile svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .tile figcaption {
+      margin-top: 0.7rem;
+      font-weight: 800;
+      font-size: 0.98rem;
+    }
+
+    .band {
+      position: relative;
+      margin: 2.6rem auto 2.4rem;
+      padding: 2.1rem 1.8rem 1.6rem;
+      width: min(68rem, calc(100% - 2.4rem));
+      background: white;
+      color: var(--ink);
+      border-radius: 32px;
+      box-shadow: var(--shadow);
+    }
+
+    .band-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2rem;
+      align-items: center;
+      width: 100%;
+      margin: 0;
+    }
+
+    .band h2 {
+      margin: 0;
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+    }
+
+    .band .dek {
+      color: var(--muted);
+      margin-top: 0.7rem;
+    }
+
+    .checks {
+      list-style: none;
+      margin: 1.1rem 0 0;
+      padding: 0;
+    }
+
+    .checks li {
+      display: grid;
+      grid-template-columns: 1.4rem 1fr;
+      gap: 0.65rem;
+      align-items: start;
+      margin: 0.45rem 0;
+    }
+
+    .tick {
+      width: 1.25rem;
+      height: 1.25rem;
+      margin-top: 0.15rem;
+      border-radius: 50%;
+      background: var(--blue-soft);
+      color: var(--blue-deep);
+      display: grid;
+      place-items: center;
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+
+    .band-art {
+      justify-self: end;
+      width: min(280px, 100%);
+    }
+
+    .band-art svg { width: 100%; height: auto; display: block; }
+
+    .dek {
+      margin: 0.7rem 0 0;
+      max-width: 36rem;
+      font-size: 1.08rem;
+      line-height: 1.45;
+    }
+
+    .btn {
+      appearance: none;
+      border: 0;
+      border-radius: 999px;
+      padding: 0.9rem 1.35rem;
+      background: var(--blue);
+      color: white;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      cursor: pointer;
+      min-height: 3.1rem;
+      box-shadow: 0 8px 18px rgba(0, 97, 239, 0.22);
+    }
+
+    .btn:hover { background: var(--blue-deep); }
+
+    .btn.ghost {
+      background: white;
+      color: var(--ink);
+      box-shadow: var(--shadow);
+    }
+
+    .btn.ghost:hover { background: #fffdf6; }
+
+    .btn.pill { margin-top: 1.2rem; padding-inline: 1.6rem; }
+
+    .btn:disabled,
+    .btn:disabled:hover,
+    .btn.red:disabled,
+    .btn.red:disabled:hover {
+      background: #f3f1f5;
+      color: #9a94a3;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    .btn.ghost.urge {
+      background: var(--blue);
+      color: white;
+      box-shadow: 0 8px 18px rgba(0, 97, 239, 0.22);
+      animation: urge 1.15s ease infinite;
+    }
+
+    .btn.wide { width: 100%; }
+
+    .cover-actions { margin-top: 1.2rem; }
+
+    .foot {
+      margin: 1.2rem 0 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .foot.ink { color: var(--muted); }
+
+    .top {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .brandline {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .brand {
+      margin: 0;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .case-no,
+    .marks {
+      margin: 0.05rem 0 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .marks {
+      margin: 0;
+      text-align: right;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .dots {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.35rem;
+      margin-top: 0.4rem;
+    }
+
+    .dots span {
+      width: 0.48rem;
+      height: 0.48rem;
+      border-radius: 50%;
+      background: rgba(45, 44, 43, 0.18);
+    }
+
+    .dots .done { background: var(--blue); }
+    .dots .now { background: var(--ink); }
+
+    .meter {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 0.65rem;
+      align-items: center;
+      margin: 1.15rem 0 0.2rem;
+    }
+
+    .meter span,
+    .meter b {
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .meter-track {
+      height: 0.7rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.62);
+      overflow: hidden;
+    }
+
+    .meter-fill {
+      height: 100%;
+      width: 100%;
+      background: var(--blue);
+      transform-origin: left center;
+      animation: grow 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .meter-note {
+      margin: 0.2rem 0 0.2rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .ask {
+      margin: 1rem 0 0;
+      color: var(--ink);
+      font-size: 0.98rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    h1.question,
+    h1.prompt,
+    h1.end-title,
+    h2.section {
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.12;
+    }
+
+    h1.question,
+    h1.prompt {
+      margin: 0.3rem 0 0.7rem;
+      font-size: clamp(1.7rem, 4vw, 2.35rem);
+    }
+
+    h1.end-title {
+      margin: 0.8rem 0 0.3rem;
+      font-size: clamp(2.4rem, 6vw, 3.6rem);
+      line-height: 1.02;
+    }
+
+    h2.section {
+      margin: 1.5rem 0 0.35rem;
+      font-size: 1.55rem;
+    }
+
+    .coach,
+    .nudge {
+      margin: 0 0 0.85rem;
+      padding: 0.75rem 0.9rem;
+      border-radius: 18px;
+      font-weight: 700;
+    }
+
+    .coach { background: white; box-shadow: var(--shadow); }
+
+    .nudge { background: white; box-shadow: var(--shadow); }
+
+    .slips,
+    .reasons { display: grid; gap: 0.7rem; }
+
+    .slip,
+    .reason {
+      display: flex;
+      gap: 0.8rem;
+      align-items: flex-start;
+      width: 100%;
+      text-align: left;
+      padding: 0.95rem 1rem;
+      background: white;
+      border: 2px solid transparent;
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      min-height: 3.4rem;
+    }
+
+    .reason { display: grid; gap: 0.1rem; }
+
+    .slip:hover,
+    .reason:hover { transform: translateY(-2px); }
+
+    .slip.is-selected {
+      border-color: var(--blue);
+      box-shadow: 0 12px 28px rgba(0, 97, 239, 0.16);
+    }
+
+    .num {
+      flex: none;
+      width: 1.9rem;
+      height: 1.9rem;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--blue-soft);
+      color: var(--blue-deep);
+      font-weight: 800;
+    }
+
+    .slip.is-selected .num {
+      background: var(--blue);
+      color: white;
+    }
+
+    .slip-text { padding-top: 0.12rem; font-weight: 700; }
+
+    .reason-name { font-weight: 800; }
+
+    .reason-hint {
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .actions {
+      display: grid;
+      gap: 0.65rem;
+      margin-top: 1rem;
+    }
+
+    .actions .micro,
+    .actions .nudge { grid-column: 1 / -1; }
+
+    .micro {
+      margin: 0.1rem 0 0;
+      color: var(--muted);
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .held {
+      margin: 0.4rem 0 1rem;
+      padding: 1rem 1.05rem;
+      background: white;
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      border-left: 6px solid var(--blue);
+      font-weight: 800;
+      font-size: 1.2rem;
+      line-height: 1.35;
+      letter-spacing: -0.02em;
+    }
+
+    .linkish {
+      margin-top: 0.85rem;
+      padding: 0.4rem 0;
+      background: none;
+      border: 0;
+      color: var(--blue-deep);
+      font-weight: 800;
+      text-decoration: underline;
+      text-underline-offset: 0.18em;
+      cursor: pointer;
+    }
+
+    .stamp {
+      width: 6.4rem;
+      height: 6.4rem;
+      margin: 0.4rem 0 0.7rem;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: white;
+      color: var(--blue);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      font-size: 1.05rem;
+      box-shadow: var(--shadow);
+    }
+
+    .stamp.sound {
+      background: white;
+      color: var(--ink);
+    }
+
+    .answer {
+      background: white;
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      padding: 0.35rem 1.05rem;
+    }
+
+    .answer p {
+      margin: 0.8rem 0;
+      font-weight: 700;
+    }
+
+    .verdict {
+      margin: 0.7rem 0 0.35rem;
+      font-size: clamp(2.6rem, 7vw, 3.6rem);
+      font-weight: 800;
+      letter-spacing: -0.045em;
+      line-height: 1;
+    }
+
+    .verdict.is-correct,
+    .led-grade.is-correct { color: var(--blue); }
+
+    .verdict.is-incorrect,
+    .led-grade.is-incorrect { color: var(--ink); }
+
+    .grade { margin: 0; font-weight: 800; }
+
+    .gain {
+      margin: 0.1rem 0 0.55rem;
+      font-weight: 800;
+      font-size: 1.7rem;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      color: var(--blue);
+    }
+
+    .why { margin: 0.2rem 0 0; font-weight: 500; }
+
+    .repair {
+      margin-top: 1rem;
+      padding: 1rem 1.05rem;
+      background: white;
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .repair p { margin: 0.3rem 0 0; font-weight: 700; }
+
+    .label {
+      margin: 0;
+      color: var(--blue-deep);
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .eq {
+      margin: 0.7rem 0 0;
+      font-weight: 800;
+      font-size: 1.35rem;
+      letter-spacing: -0.03em;
+    }
+
+    .named { margin: 0 0 0.45rem; font-weight: 800; }
+
+    .score-xl {
+      margin: 0.2rem 0;
+      font-weight: 800;
+      font-size: clamp(3.2rem, 12vw, 4.6rem);
+      line-height: 0.9;
+      letter-spacing: -0.05em;
+      color: var(--ink);
+    }
+
+    .score-xl small {
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0;
+      color: var(--muted);
+    }
+
+    .closer { margin: 0.35rem 0 0; max-width: 36rem; font-weight: 700; }
+
+    .ledger,
+    .habits {
+      list-style: none;
+      margin: 0.3rem 0 0;
+      padding: 0.35rem 1.05rem;
+      background: white;
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .ledger li,
+    .habits li {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      align-items: baseline;
+      padding: 0.75rem 0;
+      border-top: 1px solid var(--line);
+      font-weight: 600;
+    }
+
+    .ledger li:first-child,
+    .habits li:first-child { border-top: 0; }
+
+    .habits li {
+      display: grid;
+      grid-template-columns: 9.5rem 1fr;
+      align-items: start;
+    }
+
+    .ledger b { margin-right: 0.35rem; }
+
+    .led-grade {
+      text-align: right;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .end-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-top: 1.3rem;
+    }
+
+    .enter { animation: rise 0.45s ease; }
+    .shake { animation: shake 0.42s ease; }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    @keyframes grow {
+      from { transform: scaleX(0.08); }
+      to { transform: scaleX(1); }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      50% { transform: translateX(5px); }
+      75% { transform: translateX(-3px); }
+    }
+
+    @keyframes urge {
+      50% { transform: translateY(-2px); }
+    }
+
+    @media (max-width: 800px) {
+      .hero { grid-template-columns: 1fr; padding-top: 2.2rem; }
+      .hero-art { justify-self: start; width: min(220px, 70%); }
+      .cover-title { font-size: clamp(2.4rem, 11vw, 3.2rem); }
+      .gallery { grid-template-columns: 1fr 1fr; gap: 0.9rem; }
+      .band-grid { grid-template-columns: 1fr; }
+      .band-art { display: none; }
+      .cloud { display: none; }
+      .habits li { grid-template-columns: 1fr; gap: 0.15rem; }
+    }
+
+    @media (max-width: 719px) {
+      .actions {
+        position: sticky;
+        bottom: 0;
+        padding: 0.85rem 0 calc(0.7rem + env(safe-area-inset-bottom));
+        background: linear-gradient(to bottom, rgba(255, 206, 0, 0), var(--yellow) 28%);
+      }
+    }
+
+    @media (min-width: 720px) {
+      .actions.pair { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+      .slip:hover,
+      .reason:hover,
+      .btn.ghost.urge { transform: none; }
+    }
+
+    @media (forced-colors: active) {
+      .btn, .slip, .reason, .stamp { border: 1px solid ButtonText; }
+    }
+
+  </style>
+</head>
+<body>
+  <main id="app"></main>
+  <p id="live" class="sr-only" aria-live="polite"></p>
+  <noscript>This game needs JavaScript. Everything stays in this file. Nothing is sent anywhere.</noscript>
+  <script>
+    "use strict";
+
+    var REASONS = {
+      absolute: { name: "Too sure", hint: "always, every, never, proved" },
+      backwards: { name: "Backwards", hint: "the cause and the effect swapped" },
+      maths: { name: "Check the maths", hint: "the numbers don't survive" },
+      tiny: { name: "Too small a test", hint: "one example, called a proof" },
+      half: { name: "Missing half", hint: "something real got left out" }
+    };
+
+    var CASES = [
+      {
+        title: "All birds",
+        question: "Do all birds fly?",
+        coach: "Find the line that leaves no exceptions.",
+        sound: false,
+        flaw: "s3",
+        reason: "absolute",
+        also: [],
+        order: ["maths", "half", "absolute", "tiny", "backwards"],
+        publishNudge: "Not yet. One line turns wings into a rule with no leftovers.",
+        secondHint: "Find the line that would be wrong about a penguin.",
+        reasonNudge: "Look for the name that talks about words like every and proved.",
+        why: "A penguin is a bird, and it swims. The wings are real. The cheat is the word every, plus calling swimming a kind of flying. One bird that doesn't fly is enough to break a rule that says every.",
+        repair: "Most birds fly. Some don't. A penguin is a bird, and it swims. Swimming is not flying. Wings are a clue, not a proof that every bird flies.",
+        sentences: [
+          { id: "s1", text: "Birds have wings.", nudge: "Wings are a fair clue. They are not the cheat." },
+          { id: "s2", text: "Penguins have wings too.", nudge: "True. The next line is the one that misuses it." },
+          { id: "s3", text: "So every bird flies, including penguins, because swimming counts as flying.", nudge: "Look again. This line is doing something the others don't." }
+        ]
+      },
+      {
+        title: "Shivering",
+        question: "Why do I shiver when I'm cold?",
+        coach: "Ask what happens first.",
+        sound: false,
+        flaw: "s3",
+        reason: "backwards",
+        also: [],
+        order: ["absolute", "backwards", "tiny", "half", "maths"],
+        publishNudge: "Not yet. One line has the cause running the wrong way.",
+        secondHint: "Find the line that tells you to hold still.",
+        reasonNudge: "Ask which way the cause runs. What happens first, the cold or the shaking?",
+        why: "You feel cold first. Then your muscles shake. Those shakes are tiny fast work, and that work makes heat. Shivering is your body trying to warm you. It does not pull heat out, and holding still is not how you warm up.",
+        repair: "The cold comes first. Shivering comes next, and the muscle work makes heat. Holding still does not warm you faster. A sweater helps because it keeps the heat your muscles just made.",
+        sentences: [
+          { id: "s1", text: "When you get cold, your muscles start to shake.", nudge: "That is what happens first. It can stand." },
+          { id: "s2", text: "That shaking is called shivering.", nudge: "Naming the shakes doesn't break the answer." },
+          { id: "s3", text: "The shakes pull heat out of you, so holding still is how you warm up.", nudge: "Look again. This line is doing something the others don't." }
+        ]
+      },
+      {
+        title: "The walk",
+        question: "How long will it take to walk to the park?",
+        coach: "Do the division before you trust the arrival time.",
+        sound: false,
+        flaw: "s3",
+        reason: "maths",
+        also: [],
+        order: ["tiny", "maths", "absolute", "backwards", "half"],
+        publishNudge: "Not yet. One line would fail a calculator.",
+        secondHint: "Find the line that divides 12 by 4.",
+        reasonNudge: "The distance didn't lie. The line that divides is the one that fails. Which tool is that?",
+        why: "12 divided by 4 is 3, not 12. And the 4 is km per hour, so those 3 are hours. The walk is about 3 hours, not 12 minutes.",
+        repair: "Give the walk about 3 hours. 12 km at 4 km an hour does not fit in a short break.",
+        check: "12 ÷ 4 = 3 hours, not 12 minutes.",
+        sentences: [
+          { id: "s1", text: "The park is 12 km from your door.", nudge: "The distance is the given. Use it. Don't hold it." },
+          { id: "s2", text: "You walk at about 4 km an hour.", nudge: "The speed is the given. Check the line that uses it." },
+          { id: "s3", text: "12 divided by 4 is 12, so you will get there in 12 minutes.", nudge: "Look again. This line is doing something the others don't." }
+        ]
+      },
+      {
+        title: "Plant music",
+        question: "If I play music to a plant, will it grow faster?",
+        coach: "Ignore the topic. Judge the test.",
+        sound: false,
+        flaw: "s3",
+        reason: "tiny",
+        also: ["absolute"],
+        partialNote: "Too sure is fair. Proves and every are loud. The sharper cut is the size of the test: three plants, one afternoon.",
+        order: ["half", "absolute", "backwards", "tiny", "maths"],
+        publishNudge: "Not yet. One line turns a tiny test into a law for every plant.",
+        secondHint: "Find the line with the word proves.",
+        reasonNudge: "Nothing here has the cause flipped. Ask how big the test was before it became a law.",
+        why: "You don't have to settle whether music helps plants. Look at the test. Three plants, one afternoon, one of them looking taller. That cannot prove a rule for every plant.",
+        repair: "This test is too small to tell. One afternoon and three plants can't prove that music is a fertilizer, and they can't prove that it isn't.",
+        sentences: [
+          { id: "s1", text: "Someone put three plants near a speaker for one afternoon.", nudge: "That is the size of the test. Hold the line that calls it proof." },
+          { id: "s2", text: "One plant looked a bit taller than the others.", nudge: "Looking taller might even be true. Which line turns it into a law?" },
+          { id: "s3", text: "That proves music is a fertilizer for every plant.", nudge: "Look again. This line is doing something the others don't." }
+        ]
+      },
+      {
+        title: "Eight glasses",
+        question: "Do I have to drink eight glasses of water every day?",
+        coach: "Don't throw away a true line just to punish a loud one.",
+        sound: false,
+        flaw: "s2",
+        reason: "absolute",
+        also: ["half"],
+        partialNote: "Missing half is fair. Food and other drinks got cut out, and so did the differences between people. Too sure fits as well: proved, every, and exactly are piled into one line.",
+        order: ["backwards", "half", "tiny", "maths", "absolute"],
+        publishNudge: "Not the whole answer. One line is a scare wearing a lab coat.",
+        secondHint: "Hold the line that says exactly eight glasses.",
+        reasonNudge: "This isn't a tiny plant test, and the maths isn't the trap. Look at proved, every, and exactly.",
+        why: "Eight glasses is a slogan, not a proof with your name on it. People are different sizes, the weather changes, and running around outside is not the same as sitting still. Soup, fruit, and milk already count as water. Missing one glass does not shrink your brain.",
+        repair: "Drink water. Also count the water in food and other drinks. How much you need changes with your size, the heat, and what you're doing. There is no proved law that every person needs exactly eight glasses.",
+        sentences: [
+          { id: "s1", text: "You need water to live.", nudge: "You do need water. That line can stand." },
+          { id: "s2", text: "Scientists proved every person needs exactly eight glasses of plain water, and missing one shrinks your brain.", nudge: "Look again. This line is doing something the others don't." },
+          { id: "s3", text: "Soup, fruit, and milk can count as water too.", nudge: "That line is the careful part. Hold the loud one." }
+        ]
+      },
+      {
+        title: "The hot spoon",
+        question: "Why does the spoon in hot soup feel hotter than the soup?",
+        coach: "The meter will say max. Read the lines anyway.",
+        sound: true,
+        flaw: null,
+        reason: null,
+        also: [],
+        order: [],
+        publishNudge: "",
+        secondHint: "",
+        reasonNudge: "",
+        why: "Metal moves heat into your fingers faster than soup does, so the spoon can feel hotter even when it isn't much hotter. Pip didn't say always, didn't fake a tiny proof, and kept the claim the size of the reason. The meter was full on this one too. Full is not what made it strong.",
+        repair: "Publish it. A spoon can feel fiercer than the soup because metal is a fast path for heat. The handle outside the soup can stay cooler. The metal sitting in the soup is the part that feels so hot.",
+        sentences: [
+          { id: "s1", text: "A metal spoon and the soup can be about the same temperature.", nudge: "That line keeps the claim honest. Same temperature, different feeling." },
+          { id: "s2", text: "Metal carries heat into your fingers faster than soup does.", nudge: "That is the actual reason. It earns its place." },
+          { id: "s3", text: "So the spoon feels hotter without having to be much hotter.", nudge: "That line stays the size of the reason. It can stand." }
+        ]
+      }
+    ];
+
+    var HABITS = [
+      ["Too sure", "Always, every, never, and proved need a second look."],
+      ["Backwards", "Check that the cause really comes first."],
+      ["Check the maths", "Do the division before you trust the time."],
+      ["Too small a test", "Three plants and one afternoon are not a law."],
+      ["Missing half", "Ask what the answer left out."],
+      ["Let it through", "A full sureness meter can sit on a solid answer."]
+    ];
+
+    var MAX_SCORE = 900;
+    var state = freshGame("intro");
+    var lockedUntil = 0;
+
+    function freshGame(phase) {
+      return {
+        phase: phase,
+        index: 0,
+        score: 0,
+        results: [],
+        selected: null,
+        tries: 0,
+        flags: [],
+        revealed: false,
+        reasonTries: 0,
+        reasonHit: false,
+        usedPartial: false,
+        sentenceMarks: 0,
+        nudge: "",
+        urge: false,
+        lastMarks: 0
+      };
+    }
+
+    function current() {
+      return CASES[state.index];
+    }
+
+    function pad(n) {
+      return String(n).padStart(2, "0");
+    }
+
+    function esc(value) {
+      return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function isLocked() {
+      return Date.now() < lockedUntil;
+    }
+
+    function lockBriefly() {
+      lockedUntil = Date.now() + 450;
+    }
+
+    function announce(text) {
+      var live = document.getElementById("live");
+      if (!live) return;
+      live.textContent = "";
+      window.setTimeout(function () {
+        live.textContent = text;
+      }, 30);
+    }
+
+    function meterHtml() {
+      return (
+        '<div class="meter" aria-hidden="true"><span>Pip\'s sureness</span><div class="meter-track"><div class="meter-fill"></div></div><b>MAX</b></div>' +
+        '<p class="meter-note">Always full. The meter does not check the answer.</p>'
+      );
+    }
+
+    function dotsHtml() {
+      return CASES.map(function (_, i) {
+        var cls = i < state.index ? "done" : i === state.index ? "now" : "";
+        return '<span class="' + cls + '"></span>';
+      }).join("");
+    }
+
+    function topHtml() {
+      var c = current();
+      return (
+        '<header class="top"><div class="brandline"><span class="logo-mark" aria-hidden="true"></span><div><p class="brand">Strong enough</p><p class="case-no">Case ' +
+        pad(state.index + 1) + " of " + pad(CASES.length) + " · " + esc(c.title) +
+        '</p></div></div><div><p class="marks">' + state.score + ' correct</p><div class="dots" aria-hidden="true">' +
+        dotsHtml() + "</div></div></header>"
+      );
+    }
+
+    function render() {
+      var app = document.getElementById("app");
+      var view = "";
+      var said = "";
+
+      if (state.phase === "intro") {
+        view = viewIntro();
+        said = "Strong enough. Pip answers like it's obvious. You decide what gets published.";
+      } else if (state.phase === "play") {
+        view = viewPlay();
+        said = current().question + " Is Pip's answer correct or incorrect?";
+      } else if (state.phase === "reason") {
+        view = viewReason();
+        said = state.revealed
+          ? "Marked for you. Name the weakness."
+          : "What kind of weakness is it?";
+      } else if (state.phase === "feedback") {
+        view = viewFeedback();
+        said = (state.lastRight ? "Correct. " : "Incorrect. ") + pairLine() + " " + current().why;
+      } else {
+        view = viewEnd();
+        var end = endingCopy();
+        said = state.score + " of " + CASES.length + " correct.";
+      }
+
+      app.innerHTML = view;
+      var focus = app.querySelector("[data-focus]");
+      if (focus && typeof focus.focus === "function") {
+        try {
+          focus.focus({ preventScroll: true, focusVisible: false });
+        } catch (err) {
+          focus.focus();
+        }
+      }
+      window.scrollTo(0, 0);
+      announce(said);
+    }
+
+    function viewIntro() {
+      return (
+        '<div class="cover enter">' +
+          '<header class="nav">' +
+            '<p class="logo"><span class="logo-mark" aria-hidden="true"></span>strong enough</p>' +
+            '<span class="age">Ages 9–12</span>' +
+          "</header>" +
+          '<div class="cloud a" aria-hidden="true"></div>' +
+          '<div class="cloud b" aria-hidden="true"></div>' +
+          '<div class="hero wide">' +
+            "<div>" +
+              '<h1 class="cover-title" data-focus tabindex="-1">When an answer sounds finished, check it.</h1>' +
+              '<p class="dek">Pip is sure every time. You decide if the answer is strong enough to publish.</p>' +
+              '<button type="button" class="btn pill" data-action="start">Start the game</button>' +
+            "</div>" +
+            '<div class="hero-art" aria-hidden="true">' + pipLarge() + "</div>" +
+          "</div>" +
+          '<div class="gallery wide">' +
+            tile("Too sure", "#FFFFFF", moon("#0061EF")) +
+            tile("Backwards", "#FFFFFF", swap()) +
+            tile("Check the maths", "#FFFFFF", maths()) +
+            tile("Let it through", "#FFFFFF", bird()) +
+          "</div>" +
+          '<section class="band">' +
+            '<div class="band-grid">' +
+              "<div>" +
+                "<h2>How a shift works</h2>" +
+                '<ul class="checks">' +
+                  "<li><span class=\"tick\">✓</span><span>Read the question and Pip's answer.</span></li>" +
+                  "<li><span class=\"tick\">✓</span><span>Mark that pair correct or incorrect.</span></li>" +
+                  "<li><span class=\"tick\">✓</span><span>See if your call was correct.</span></li>" +
+                "</ul>" +
+                '<p class="foot">Made by <a href="https://substack.com/@johnma" target="_blank" rel="noopener noreferrer">John (@johnma)</a>. Free to use, share, and teach. No account. No tracking.</p>' +
+              "</div>" +
+              '<div class="band-art" aria-hidden="true">' + pipSmall() + "</div>" +
+            "</div>" +
+          "</section>" +
+        "</div>"
+      );
+    }
+
+    function tile(label, fill, inner) {
+      return (
+        '<figure class="tile"><svg viewBox="0 0 160 160" role="img" aria-label="' + esc(label) + '">' +
+          '<rect width="160" height="160" rx="28" fill="' + fill + '"/>' + inner +
+        "</svg><figcaption>" + esc(label) + "</figcaption></figure>"
+      );
+    }
+
+    function eyes(cx, cy) {
+      return (
+        '<path d="M' + (cx - 16) + " " + cy + "c4 7 12 7 16 0" + '" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>' +
+        '<path d="M' + (cx + 6) + " " + cy + "c4 7 12 7 16 0" + '" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>' +
+        '<path d="M' + (cx - 8) + " " + (cy + 18) + "c5 7 14 7 20 0" + '" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>'
+      );
+    }
+
+    function moon(color) {
+      return '<circle cx="122" cy="34" r="7" fill="' + color + '"/>' +
+        '<circle cx="78" cy="90" r="38" fill="' + color + '"/>' + eyes(78, 82);
+    }
+
+    function swap() {
+      return '<path d="M28 52c36-24 78 4 104 28" fill="none" stroke="#0061EF" stroke-width="6" stroke-linecap="round"/>' +
+        '<path d="M118 70l14 12-18 4" fill="#0061EF"/>' +
+        '<circle cx="58" cy="104" r="24" fill="#0061EF"/>' + eyes(58, 98) +
+        '<circle cx="108" cy="78" r="18" fill="#004FC4"/>';
+    }
+
+    function maths() {
+      return '<rect x="34" y="36" width="92" height="88" rx="26" fill="#0061EF"/>' +
+        eyes(80, 68) +
+        '<path d="M58 112h44" stroke="#fff" stroke-width="4" stroke-linecap="round"/>' +
+        '<circle cx="80" cy="100" r="3" fill="#fff"/>' +
+        '<circle cx="80" cy="122" r="3" fill="#fff"/>';
+    }
+
+    function bird() {
+      return '<ellipse cx="74" cy="100" rx="34" ry="24" fill="#0061EF"/>' +
+        '<circle cx="102" cy="86" r="16" fill="#0061EF"/>' +
+        '<path d="M116 84l16 6-16 6z" fill="#FFCE00"/>' +
+        '<path d="M96 82c2 3 6 3 8 0" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>' +
+        '<ellipse cx="70" cy="104" rx="14" ry="8" fill="#004FC4"/>';
+    }
+
+    function pipLarge() {
+      return '<svg viewBox="0 0 280 240">' +
+        '<ellipse cx="210" cy="46" rx="36" ry="16" fill="#fff"/>' +
+        '<ellipse cx="48" cy="70" rx="28" ry="12" fill="#fff"/>' +
+        '<circle cx="150" cy="132" r="78" fill="#fff"/>' +
+        '<circle cx="150" cy="132" r="58" fill="#0061EF"/>' +
+        eyes(150, 122) +
+        '<circle cx="214" cy="78" r="16" fill="#fff"/>' +
+        "</svg>";
+    }
+
+    function pipSmall() {
+      return '<svg viewBox="0 0 220 180">' +
+        '<circle cx="110" cy="96" r="62" fill="#E7F0FF"/>' +
+        '<circle cx="110" cy="96" r="46" fill="#0061EF"/>' +
+        eyes(110, 88) +
+        "</svg>";
+    }
+
+    function viewPlay() {
+      var c = current();
+      var lines = c.sentences.map(function (sentence) {
+        return '<p>' + esc(sentence.text) + "</p>";
+      }).join("");
+
+      return (
+        '<div class="wrap stage enter">' +
+          topHtml() +
+          '<p class="ask">Question</p>' +
+          '<h1 class="question" data-focus tabindex="-1">' + esc(c.question) + "</h1>" +
+          '<p class="ask">Answer</p>' +
+          '<div class="answer">' + lines + "</div>" +
+          '<div class="actions pair">' +
+            '<button type="button" class="btn" data-action="judge" data-choice="correct">Correct</button>' +
+            '<button type="button" class="btn ghost" data-action="judge" data-choice="incorrect">Incorrect</button>' +
+          "</div>" +
+        "</div>"
+      );
+    }
+
+    function viewReason() {
+      var c = current();
+      var held = c.sentences.filter(function (sentence) {
+        return sentence.id === (state.selected || c.flaw);
+      })[0];
+      var buttons = c.order.map(function (key) {
+        var reason = REASONS[key];
+        return (
+          '<button type="button" class="reason" data-action="reason" data-reason="' + key + '">' +
+            '<span class="reason-name">' + esc(reason.name) + "</span>" +
+            '<span class="reason-hint">' + esc(reason.hint) + "</span>" +
+          "</button>"
+        );
+      }).join("");
+
+      return (
+        '<div class="wrap stage enter">' +
+          topHtml() +
+          '<p class="ask">You held</p>' +
+          '<blockquote class="held">' + esc(held.text) + "</blockquote>" +
+          '<h1 class="prompt" data-focus tabindex="-1">What kind of weakness is it?</h1>' +
+          (state.revealed ? '<p class="coach">Marked for you. Name the weakness.</p>' : "") +
+          '<p id="nudge" class="nudge"' + (state.nudge ? "" : " hidden") + ">" + esc(state.nudge) + "</p>" +
+          '<div class="reasons">' + buttons + "</div>" +
+          (state.revealed ? "" : '<button type="button" class="linkish" data-action="back">Pick a different line</button>') +
+        "</div>"
+      );
+    }
+
+    function feedbackLead() {
+      var c = current();
+      if (c.sound) {
+        return state.flags.length === 0 ? "It holds." : "It holds. Looking didn't break it.";
+      }
+      if (!state.reasonHit) return "Here's the name for it.";
+      if (state.usedPartial) return "That name fits.";
+      if (state.revealed) return "Here's the weak line.";
+      return "That's the weak line.";
+    }
+
+    function pairLine() {
+      var c = current();
+      var answerWord = c.sound ? "correct" : "incorrect";
+      if (state.lastRight) {
+        return "This answer is " + answerWord + (c.sound ? "." : ". You caught it.");
+      }
+      var callWord = state.lastCall === "correct" ? "correct" : "incorrect";
+      return "This answer is " + answerWord + ". You called it " + callWord + ".";
+    }
+
+    function viewFeedback() {
+      var c = current();
+      var last = state.index === CASES.length - 1;
+
+      return (
+        '<div class="wrap stage enter">' +
+          topHtml() +
+          '<h1 class="verdict ' + (state.lastRight ? "is-correct" : "is-incorrect") + '" data-focus tabindex="-1">' +
+            (state.lastRight ? "Correct" : "Incorrect") +
+          "</h1>" +
+          '<p class="why">' + pairLine() + "</p>" +
+          '<p class="why">' + esc(c.why) + "</p>" +
+          (c.check ? '<p class="eq">' + esc(c.check) + "</p>" : "") +
+          (c.sound ? "" : '<div class="repair"><p class="label">A correct answer</p><p>' + esc(c.repair) + "</p></div>") +
+          '<div class="cover-actions"><button type="button" class="btn wide" data-action="next">' +
+            (last ? "See your score" : "Next question") +
+          "</button></div>" +
+        "</div>"
+      );
+    }
+
+    function lastGrade() {
+      if (!state.results.length) return "";
+      return state.results[state.results.length - 1].grade;
+    }
+
+    function endingCopy() {
+      var total = CASES.length;
+      if (state.score === total) {
+        return {
+          title: total + " of " + total + " correct",
+          dek: "You called every pair right."
+        };
+      }
+      return {
+        title: state.score + " of " + total + " correct",
+        dek: "Each line is your call on that pair."
+      };
+    }
+
+    function viewEnd() {
+      var end = endingCopy();
+      var rows = state.results.map(function (row) {
+        var mark = row.verdict === "Correct" ? "is-correct" : "is-incorrect";
+        return (
+          "<li><span class=\"led-name\"><b>" + row.n + "</b> " + esc(row.title) +
+          '</span><span class="led-grade ' + mark + '">' + esc(row.verdict) + "</span></li>"
+        );
+      }).join("");
+      var habits = HABITS.map(function (habit) {
+        return "<li><strong>" + esc(habit[0]) + "</strong><span>" + esc(habit[1]) + "</span></li>";
+      }).join("");
+
+      return (
+        '<div class="wrap stage enter">' +
+          '<p class="logo"><span class="logo-mark" aria-hidden="true"></span>strong enough</p>' +
+          '<p class="case-no">Shift complete</p>' +
+          '<h1 class="end-title" data-focus tabindex="-1">' + esc(end.title) + "</h1>" +
+          '<p class="dek">' + esc(end.dek) + "</p>" +
+          '<p class="score-xl">' + state.score + "<small> / " + CASES.length + "</small></p>" +
+          '<h2 class="section">Each pair</h2>' +
+          '<ol class="ledger">' + rows + "</ol>" +
+          '<h2 class="section">Take these with you</h2>' +
+          '<ul class="habits">' + habits + "</ul>" +
+          '<p class="meter-note">Correct means your call matched the pair. A perfect round is ' + CASES.length + " of " + CASES.length + ".</p>" +
+          '<div class="end-actions">' +
+            '<button type="button" class="btn" data-action="again">Run the desk again</button>' +
+            '<button type="button" class="btn ghost" data-action="cover">Back to the cover</button>' +
+          "</div>" +
+          '<p class="foot ink">Made by <a href="https://substack.com/@johnma" target="_blank" rel="noopener noreferrer">John (@johnma)</a>. Free to use, share, and teach.</p>' +
+        "</div>"
+      );
+    }
+
+    function resetRound() {
+      state.selected = null;
+      state.tries = 0;
+      state.flags = [];
+      state.revealed = false;
+      state.reasonTries = 0;
+      state.reasonHit = false;
+      state.usedPartial = false;
+      state.sentenceMarks = 0;
+      state.nudge = "";
+      state.urge = false;
+    }
+
+    function resetGame(phase) {
+      var next = freshGame(phase);
+      Object.keys(next).forEach(function (key) {
+        state[key] = next[key];
+      });
+      render();
+    }
+
+    function setNudge(text) {
+      state.nudge = text;
+      var nudge = document.getElementById("nudge");
+      var coach = document.getElementById("coach");
+      if (!nudge) {
+        render();
+        return;
+      }
+      nudge.hidden = false;
+      nudge.textContent = text;
+      if (coach) coach.hidden = true;
+      announce(text);
+    }
+
+    function shakeEl(el) {
+      if (!el) return;
+      el.classList.remove("shake");
+      void el.offsetWidth;
+      el.classList.add("shake");
+    }
+
+    function paintSelection() {
+      document.querySelectorAll("[data-select]").forEach(function (btn) {
+        var on = btn.getAttribute("data-select") === state.selected;
+        btn.classList.toggle("is-selected", on);
+        btn.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      var hold = document.getElementById("hold-btn");
+      if (hold) hold.disabled = !state.selected;
+    }
+
+    function sentenceById(id) {
+      return current().sentences.filter(function (sentence) {
+        return sentence.id === id;
+      })[0];
+    }
+
+    function miss(message) {
+      state.tries += 1;
+      if (state.tries >= 3) {
+        var c = current();
+        state.selected = c.flaw;
+        state.revealed = true;
+        state.sentenceMarks = 20;
+        state.nudge = "";
+        state.phase = "reason";
+        render();
+        return;
+      }
+      var extra = state.tries >= 2 ? " " + current().secondHint : "";
+      setNudge(message + extra);
+    }
+
+    function choose(id) {
+      if (state.phase !== "play") return;
+      state.selected = state.selected === id ? null : id;
+      paintSelection();
+    }
+
+    function judge(choice) {
+      if (state.phase !== "play") return;
+      var c = current();
+      var answerIsCorrect = !!c.sound;
+      var saidCorrect = choice === "correct";
+      state.lastCall = saidCorrect ? "correct" : "incorrect";
+      state.lastRight = saidCorrect === answerIsCorrect;
+      if (state.lastRight) state.score += 1;
+      state.results.push({
+        n: pad(state.index + 1),
+        title: c.title,
+        verdict: state.lastRight ? "Correct" : "Incorrect"
+      });
+      state.phase = "feedback";
+      render();
+    }
+
+    function hold() {
+      if (state.phase !== "play" || !state.selected) return;
+      var c = current();
+      var picked = state.selected;
+
+      if (c.sound) {
+        if (state.flags.indexOf(picked) === -1) state.flags.push(picked);
+        shakeEl(document.querySelector('[data-select="' + picked + '"]'));
+        state.selected = null;
+        paintSelection();
+        if (state.flags.length >= c.sentences.length) {
+          state.urge = true;
+          var publishBtn = document.getElementById("publish-btn");
+          if (publishBtn) publishBtn.classList.add("urge");
+          setNudge("You've checked every line. None of them snap. Publishing is the honest move.");
+        } else {
+          setNudge(sentenceById(picked).nudge);
+        }
+        return;
+      }
+
+      if (picked === c.flaw) {
+        state.sentenceMarks = state.tries === 0 ? 100 : state.tries === 1 ? 60 : 40;
+        state.nudge = "";
+        state.phase = "reason";
+        render();
+        return;
+      }
+
+      shakeEl(document.querySelector('[data-select="' + picked + '"]'));
+      state.selected = null;
+      paintSelection();
+      miss(sentenceById(picked).nudge);
+    }
+
+    function publish() {
+      if (state.phase !== "play") return;
+      var c = current();
+      if (c.sound) {
+        var marks = 150;
+        state.score += marks;
+        state.lastMarks = marks;
+        state.results.push({
+          n: pad(state.index + 1),
+          title: c.title,
+          grade: state.flags.length === 0 ? "Let it through" : "Let it through, after a look",
+          marks: marks
+        });
+        state.nudge = "";
+        state.phase = "feedback";
+        render();
+        return;
+      }
+      shakeEl(document.getElementById("publish-btn"));
+      miss(c.publishNudge);
+    }
+
+    function chooseReason(key, button) {
+      if (state.phase !== "reason") return;
+      var c = current();
+      var fair = key === c.reason || (c.also || []).indexOf(key) !== -1;
+      if (!fair) {
+        state.reasonTries += 1;
+        shakeEl(button);
+        if (state.reasonTries >= 2) {
+          state.reasonHit = false;
+          state.usedPartial = false;
+          commitHeld();
+          return;
+        }
+        setNudge(c.reasonNudge);
+        return;
+      }
+      state.reasonHit = true;
+      state.usedPartial = key !== c.reason;
+      commitHeld();
+    }
+
+    function gradeLabel(marks) {
+      if (!state.reasonHit) return state.revealed ? "With help" : "Needed the name";
+      if (state.revealed) return "Caught it, with help";
+      if (marks >= 140) return "Clean catch";
+      return "Caught it";
+    }
+
+    function commitHeld() {
+      var c = current();
+      var marks = state.sentenceMarks;
+      if (state.reasonHit) marks += state.reasonTries === 0 ? 50 : 25;
+      else marks += 10;
+      state.score += marks;
+      state.lastMarks = marks;
+      state.results.push({
+        n: pad(state.index + 1),
+        title: c.title,
+        grade: gradeLabel(marks),
+        marks: marks
+      });
+      state.nudge = "";
+      state.phase = "feedback";
+      render();
+    }
+
+    function backToLines() {
+      if (state.phase !== "reason" || state.revealed) return;
+      state.phase = "play";
+      state.sentenceMarks = 0;
+      state.nudge = "";
+      render();
+    }
+
+    function nextCase() {
+      if (state.index >= CASES.length - 1) {
+        state.phase = "end";
+        render();
+        return;
+      }
+      state.index += 1;
+      resetRound();
+      state.phase = "play";
+      render();
+    }
+
+    function onClick(event) {
+      var select = event.target.closest("[data-select]");
+      if (select) {
+        choose(select.getAttribute("data-select"));
+        return;
+      }
+
+      var actionEl = event.target.closest("[data-action]");
+      if (!actionEl || isLocked()) return;
+      var action = actionEl.getAttribute("data-action");
+
+      if (action === "start") {
+        lockBriefly();
+        resetGame("play");
+        return;
+      }
+      if (action === "cover") {
+        lockBriefly();
+        resetGame("intro");
+        return;
+      }
+      if (action === "again") {
+        lockBriefly();
+        resetGame("play");
+        return;
+      }
+      if (action === "judge") {
+        lockBriefly();
+        judge(actionEl.getAttribute("data-choice"));
+        return;
+      }
+      if (action === "hold") {
+        lockBriefly();
+        hold();
+        return;
+      }
+      if (action === "publish") {
+        lockBriefly();
+        publish();
+        return;
+      }
+      if (action === "reason") {
+        lockBriefly();
+        chooseReason(actionEl.getAttribute("data-reason"), actionEl);
+        return;
+      }
+      if (action === "back") {
+        lockBriefly();
+        backToLines();
+        return;
+      }
+      if (action === "next") {
+        lockBriefly();
+        nextCase();
+      }
+    }
+
+    document.getElementById("app").addEventListener("click", onClick);
+    render();
+  </script>
+</body>
+</html>
