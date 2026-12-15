@@ -12,6 +12,7 @@ Site: https://julia-io.github.io/html-games/
 | Story Mountain | https://julia-io.github.io/html-games/story-mountain/ | [@crankthatnat](https://substack.com/@crankthatnat) | Not stated |
 | Hype detector | https://julia-io.github.io/html-games/hype-detector/ | Deeptech Decoded ([@deeptechdecoded](https://substack.com/@deeptechdecoded), [deeptech-decoded.com](https://deeptech-decoded.com)) | Not stated |
 | Strong Enough | https://julia-io.github.io/html-games/strong-enough/ | John ([@johnma](https://substack.com/@johnma)) | Not stated ("Free to use, share, and teach") |
+| Is It a Good Deal? | https://julia-io.github.io/html-games/is-it-a-good-deal/ | Farida Khalaf ([@faridakhalaf](https://substack.com/@faridakhalaf)) | Not stated ("Free to use and share for learning") |
 
 ## Adding a game
 
